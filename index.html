@@ -8,243 +8,188 @@
 <link rel="icon" href="data:image/png;base64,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">
 <style>
 :root {
-  color-scheme: light;
-  --paper:#f8faff; --ink:#151a31; --sub:#505d76; --line:#dce2ef; --surface:#fff;
-  --blue:#314cce; --tint:#e7edff; --action:#192039; --inverse:#fff;
-  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+  color-scheme:light;
+  --ink:#122344; --muted:#30466a; --paper:#fff; --accent:#1261b6; --line:#15274620;
+  --bar:#f3faffbf; --tab:#fbffffda; --group:#08665f; --tint:#0bbdaa24;
+  --sky:#dfefff; --haze:#f1f5ff; --shade:#84bcfb; --shine:#faffff;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
 }
 :root.dark {
   color-scheme:dark;
-  --paper:#0f1220; --ink:#f3f5ff; --sub:#b1bcd6; --line:#30384f; --surface:#1c2134;
-  --blue:#a6bdff; --tint:#242f54; --action:#eaf0ff; --inverse:#121932;
+  --ink:#f6fbff; --muted:#d1e3fa; --paper:#20252e; --accent:#8aceff; --line:#d4e7ff30;
+  --bar:#151a29da; --tab:#e5f7ff25; --group:#7fffe7; --tint:#2fface22;
+  --sky:#0b1733; --haze:#112645; --shade:#214383; --shine:#4885f9;
 }
 * {box-sizing:border-box}
-[hidden] {display:none!important}
-body,h1,h2,h3,p,figure,ol,ul {margin:0}
-body {color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased}
-a,button,summary {cursor:pointer; color:inherit; text-underline-offset:4px}
-button {border:0; padding:0; background:none; font:inherit}
-a {text-decoration:none}
-p a,li a {color:var(--blue); text-decoration:underline}
-button,a,summary {transition:color .16s,background-color .16s,transform .18s}
-:focus-visible {outline:3px solid var(--blue); outline-offset:3px}
-svg {display:block; flex:none}
-.line {width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-header,nav,.brand,.tools,.primary,.hint,footer,.install-art,.window-title,.group,.strip,.switch,.actions {display:flex; align-items:center}
-header,figure,footer {width:min(960px,92%); margin-inline:auto}
-header,footer {justify-content:space-between}
-header {height:68px; gap:20px}
-.brand {font-weight:730; font-size:21px; letter-spacing:-.65px; gap:7px; margin-left:-4px}
-.brand img {width:42px}
-nav,.tools {font-weight:520; font-size:14px}
-nav {gap:28px; color:var(--sub)}
-nav a:hover,summary:hover,footer a:hover {color:var(--blue)}
-.tools button {display:flex; gap:6px; align-items:center; padding:10px; border-radius:12px; min-height:42px; justify-content:center}
-.tools button:hover,.hint button:hover {background:var(--tint)}
-.tools .line {width:18px; height:18px}
-.dark .moon,html:not(.dark) .sun {display:none}
-.intro {text-align:center; margin:36px auto 32px; width:94%; text-wrap:balance}
-h1 {font-size:clamp(42px,4.6vw,64px); line-height:1.18; letter-spacing:-.045em; font-weight:730}
-:lang(en) h1 {letter-spacing:-.055em}
-.lead {font-size:18px; color:var(--sub); margin:15px auto 21px; max-width:36em; line-height:1.6}
-.lead span {display:block}
-.download,.build {display:flex; align-items:center; justify-content:center; flex-wrap:wrap}
-.download {gap:24px}
-.guide {font-weight:550; padding:10px 0; color:var(--blue)}
-.guide:hover {text-decoration:underline}
-.primary {gap:10px; justify-content:center; padding:11px 24px; border-radius:100px; background:var(--action); color:var(--inverse); font-weight:600; font-size:16px; box-shadow:0 5px 12px #2238801c}
-.primary:hover {transform:translateY(-2px); background:#3d54d1; color:white}
-.primary:active {transform:scale(.98)}
-.build {font-size:13px; color:var(--sub); margin-top:12px; gap:2px 12px}
+body,h1,h2,h3,p,figure {margin:0}
+body {background:var(--sky); color:var(--ink); min-height:100svh; display:flex; flex-direction:column; position:relative; isolation:isolate}
+button,a {color:inherit; cursor:pointer; text-decoration:none; font:inherit; -webkit-tap-highlight-color:transparent}
+button {padding:0; background:none; border:0}
+:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+[hidden],.dark .moon,:root:not(.dark) .sun {display:none!important}
+.line {width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round}
+.wallpaper {position:absolute; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none}
+header,.tabs,.tools,header button,.primary,footer,.hint,.build,.caption {display:flex; align-items:center}
+header {background:var(--bar); border-bottom:1px solid var(--line); padding:5px 1.5vw; gap:14px; box-shadow:0 2px 12px #0a244916; position:relative; z-index:2}
+header img {width:30px; height:auto}
+header button {position:relative; gap:8px; font-size:14px; height:34px; border-radius:7px; padding:0 12px; font-weight:550; white-space:nowrap}
+header button:hover {background:var(--line)}
+.tabs {gap:4px; position:relative}
+.workspace {color:var(--group); background:var(--tint); border:1px solid color-mix(in srgb,var(--group) 30%,transparent); margin-right:4px}
+.workspace::before {content:""; width:7px; height:7px; background:currentColor; border-radius:50%}
+.workspace::after {content:""; width:5px; height:5px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-1px) rotate(45deg)}
+.workspace[aria-expanded=false]::after {transform:rotate(-45deg)}
+.workspace[aria-expanded=false] ~ .switch {display:none}
+.switch::before {content:""; width:17px; height:17px; border-radius:4px; box-shadow:0 0 0 .5px #0002,0 1px 2px #0002; background:linear-gradient(#ffdc55,#ffbd15 31%,transparent 32%),repeating-linear-gradient(#fff 0 3px,#e4e4ea 3px 4px)}
+.switch[aria-pressed=true] {background:var(--tab); box-shadow:0 1px 4px #00153315}
+.switch[aria-pressed=true]::after {content:""; position:absolute; inset:auto 9px 0; height:2px; background:var(--group); border-radius:2px}
+.tools {margin-left:auto; gap:4px}
+.tools button {padding:0 8px}
+.hint {position:absolute; top:calc(100% + 10px); left:calc(100% - 58px); color:var(--muted); font-size:14px; width:max-content; gap:8px; pointer-events:none}
+.hint svg {width:38px; height:38px}
+.hint span {margin-top:18px}
+main {width:min(88%,1340px); margin:auto; padding:90px 0 60px; display:grid; grid-template-columns:46% 50%; gap:4%; align-items:center}
+h1 {font-weight:730; font-size:clamp(58px,7.4vw,113px); letter-spacing:-.028em; line-height:1.03; margin-left:-.04em}
+.lead {font-weight:540; letter-spacing:-.028em; font-size:clamp(18px,1.7vw,27px); margin:20px 0 36px; text-wrap:balance}
+.primary {background:var(--ink); color:var(--paper); width:fit-content; gap:10px; padding:15px 27px; border-radius:16px; font-size:18px; font-weight:620; box-shadow:0 6px 16px #081d4a1c; transition:transform .16s,box-shadow .16s}
+.primary:hover {transform:translateY(-2px); box-shadow:0 10px 24px #081d4a30}
+.primary .line {width:21px; height:21px}
+.build,.security {font-size:14px; color:var(--muted)}
+.build {flex-wrap:wrap; gap:0 12px; margin:17px 0 5px}
 .build span {white-space:nowrap}
 .build span+span::before {content:"·"; margin-right:12px}
-figure,section {scroll-margin-top:24px}
-.desk {position:relative; isolation:isolate; overflow:hidden; border-radius:17px; box-shadow:0 16px 36px -21px #24377850,0 0 0 1px #6a77a033; background:linear-gradient(116deg,#d2e4ff,#e1e1ff 50%,#c9f1f2); color:#141c32}
-.dark .desk {background:linear-gradient(120deg,#253755,#403f68,#244755)}
-.strip {padding:12px 16px; gap:24px; background:#191f38; color:#fff; font-size:16px; font-weight:550; box-shadow:0 6px 16px #11194430}
-.strip button {height:40px; border-radius:8px; padding:0 15px; white-space:nowrap; line-height:1.25}
-.strip button:focus-visible {outline:2px solid #fff; outline-offset:1px}
-.group {gap:5px; --mark:#76deed}
-.group+.group {--mark:#ffb572}
-.group-name {background:color-mix(in srgb,var(--mark) 18%,transparent); color:var(--mark); box-shadow:inset 0 0 0 1px currentColor; font-weight:650}
-.group-name::before {content:"▾"; display:inline-block; margin-right:6px}
-.group-name[aria-expanded=false]::before {content:"▸"}
-.group-name[aria-expanded=false]~button {display:none}
-.switch {gap:8px; position:relative; color:#e3e8fa; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
-.switch::before {content:""; width:7px; height:7px; border-radius:50%; background:var(--mark)}
-.switch[aria-pressed=true] {background:#ffffff24; color:white}
-.switch[aria-pressed=true]::after {content:""; position:absolute; inset:auto 10px 0; height:2px; background:var(--mark)}
-.strip button:hover {background:#ffffff38}
-.actions {gap:6px; margin-left:auto}
-.actions button {background:#ffffff14; display:flex; align-items:center; gap:6px}
-.actions svg {width:16px; height:16px}
-.actions button:disabled {opacity:.5; cursor:default}
-.canvas {position:relative; container-type:inline-size; height:clamp(250px,30vw,316px)}
-.window {background:white; border-radius:13px; overflow:hidden; box-shadow:0 10px 22px #10234a21,0 0 0 1px #14192b28; font-size:1.53cqw; line-height:1.5; width:53%; aspect-ratio:2.08}
-.canvas .window {position:absolute; left:var(--x); top:var(--y); transition:transform .32s ease,opacity .2s; opacity:.8; transform:scale(.9)}
-.canvas .front {left:23.5%; top:11%; transform:none; opacity:1; box-shadow:0 16px 34px #09164330,0 0 0 1px #14192b32}
-.canvas.aligned .front {width:100%; height:100%; inset:0; border-radius:0}
-.window-title {background:#f5f6fa; justify-content:center; position:relative; font-size:1.45cqw; font-weight:550; height:16%; border-bottom:1px solid #0001}
-.window-title::before {content:""; position:absolute; left:3%; width:.95cqw; aspect-ratio:1; border-radius:50%; background:#ff6259; box-shadow:1.55cqw 0 #ffbe2f,3.1cqw 0 #28c840}
-.window:not(.front) .window-title::before {background:#bac2ce; box-shadow:1.55cqw 0 #bac2ce,3.1cqw 0 #bac2ce}
-.window-body {height:84%; display:flex}
-.note {align-items:center; justify-content:space-between; padding:4% 6%; gap:6%; line-height:1.85; color:#42495e}
-.note b {display:block; font-size:2.24cqw; color:#182038; font-weight:680; margin-bottom:3%}
-.note svg {width:35%; aspect-ratio:1.2; border-radius:8%; flex:none}
-.note .check {color:#187666; font-weight:600}
-.code pre,.files {padding:3% 5%; line-height:2; margin:0}
-.code,.code .window-title {background:#17203c; color:#ecedff}
-.code pre {font:1.3cqw/1.67 ui-monospace,Menlo,monospace; color:#b1dfff}
-.code em {color:#7eebcf; font-style:normal}
-.code .window-body::after {content:""; width:16%; margin:5% 4% auto auto; height:54%; background:repeating-linear-gradient(0deg,#639bd9 0 2%,transparent 2% 5%,#8ed9bc 5% 7%,transparent 7% 10%,#bf90f0 10% 12%,transparent 12% 15%); opacity:.65; clip-path:polygon(0 0,72% 0,72% 12%,44% 12%,44% 27%,88% 27%,88% 42%,68% 42%,68% 57%,100% 57%,100% 69%,52% 69%,52% 76%,80% 76%,80% 91%,30% 91%,30% 100%,0 100%)}
-.files {display:grid; grid-template-columns:repeat(3,1fr); gap:7%; text-align:center}
-.files div::before {content:""; display:block; width:64%; height:60%; margin:auto; background:linear-gradient(#92ddff,#359fff); clip-path:polygon(0 0,34% 0,45% 11%,100% 11%,100% 100%,0 100%); border-radius:6%}
-#peek {position:absolute; z-index:50; padding:5px; background:#162039c9; width:min(260px,65%); border-radius:12px; pointer-events:none; box-shadow:0 16px 36px #05082755; container-type:inline-size}
-#peek .window {width:100%; font-size:2.3cqw; border-radius:8px}
-#peek .window-title,#peek pre {font-size:2.25cqw}
-#peek b {font-size:3.8cqw}
-.hint {justify-content:center; gap:8px; margin:0 auto 10px; font-size:15px; font-weight:530; text-wrap:pretty}
-.hint>svg {color:var(--blue)}
-.hint button {display:flex; gap:5px; align-items:center; flex:none; color:var(--sub); border-radius:8px; padding:6px 9px; font-size:13px}
-.hint .line {width:17px; height:17px}
-.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
-section {width:min(912px,90%); margin:64px auto}
-.uses {display:grid; grid-template-columns:repeat(3,1fr); gap:5%; margin-top:42px}
-.uses h3 {display:flex; align-items:center; gap:9px; font-size:19px}
-.uses svg {color:var(--blue); width:22px; height:22px}
-.uses p {font-size:15px}
-#install,#faq {border-top:1px solid var(--line); padding-top:52px}
-h2 {font-size:clamp(28px,3vw,36px); line-height:1.2; letter-spacing:-.03em; margin-bottom:24px}
-h3 {font-size:20px; letter-spacing:-.02em; line-height:1.45; margin-bottom:7px}
-section p {overflow-wrap:anywhere; color:var(--sub); text-wrap:pretty}
-.install {display:grid; grid-template-columns:36% 1fr; gap:7%}
-.install-art {justify-content:space-evenly; background:linear-gradient(135deg,var(--tint),var(--surface)); padding:34px 6px; border-radius:18px; text-align:center; font-size:14px; font-weight:500}
-.install-art img,.folder {width:76px; display:block; margin:0 auto 10px}
-.install-art>.line {color:var(--sub); width:30px; height:30px; margin-bottom:30px}
-ol {list-style:none; padding:0; counter-reset:step}
-li {position:relative; padding-left:44px; counter-increment:step}
-li+li {margin-top:22px}
-li::before {content:counter(step); position:absolute; left:0; top:0; font-size:15px; font-weight:650; line-height:30px; width:30px; text-align:center; color:var(--blue); background:var(--tint); border-radius:50%}
-.verify {margin-top:16px; padding:14px 18px; border-radius:12px; background:var(--surface); border:1px solid var(--line); font-size:14px}
-.verify code {display:block; margin-top:7px; overflow-wrap:anywhere; font:13px/1.65 ui-monospace,monospace; user-select:all}
-.verify p {margin-top:10px}
-#copy-sha {color:var(--blue); text-decoration:underline}
-.verify b {font-weight:600; display:block}
-.verify code+b {margin-top:12px}
-li p+p {margin-top:8px}
-.warning {font-weight:600; color:var(--ink)}
-.public-info {text-align:center; margin:-6px auto 24px; font-size:14px; color:var(--sub)}
-#privacy h3 {margin:24px 0 6px}
-#privacy p,#feedback p {max-width:52em; overflow-wrap:anywhere}
-#privacy p+p,#feedback p+p {margin-top:10px}
-details {border-bottom:1px solid var(--line)}
-summary {list-style:none; font-weight:580; font-size:18px; display:flex; justify-content:space-between; gap:14px; align-items:center; padding:17px 0}
-summary::-webkit-details-marker {display:none}
-summary::after {content:"+"; color:var(--blue); font-size:25px; font-weight:400; line-height:1}
-details[open] summary::after {content:"−"}
-details p {max-width:52em; padding-bottom:22px}
-kbd {font:inherit; font-size:90%; white-space:nowrap; padding:2px 6px; border-radius:5px; background:var(--tint); color:var(--ink)}
-footer {padding:25px 0 40px; border-top:1px solid var(--line); font-size:14px; color:var(--sub); flex-wrap:wrap; gap:10px}
-@media(min-width:691px) and (max-height:820px){
-  .intro {margin:19px auto 20px}
-  .lead {margin:12px auto 16px}
-  .canvas {height:290px}
-  .canvas .front {top:8%}
+.security a,footer a:hover,dialog a,#copy-sha {text-decoration:underline; text-underline-offset:4px}
+.security a {margin-left:12px; color:var(--ink)}
+.canvas {position:relative; width:100%; aspect-ratio:1.22; container-type:inline-size; isolation:isolate}
+.window {position:absolute; right:0; top:0; width:86%; height:82%; background:var(--paper); color:var(--ink); border-radius:3.2cqw; overflow:hidden; box-shadow:0 1px 2px #0002,0 12px 40px #13255026,inset 0 0 0 1px var(--line); transition:translate .38s cubic-bezier(.2,.8,.2,1),box-shadow .35s; cursor:pointer}
+.window:not(.front) {background:color-mix(in srgb,var(--paper) 90%,var(--sky))}
+.canvas .window:not(.front) .note {opacity:.48}
+.canvas .window:not(.front) .note.list {padding-top:8.7cqw}
+.window.front {translate:-16.25% 26%; z-index:1; box-shadow:0 1px 3px #0002,0 20px 42px -10px #0a1c5044,0 32px 80px -16px #0b1a5438,inset 0 0 0 1px var(--line); cursor:default}
+.caption {height:9.5cqw; justify-content:center; position:relative; font-size:2.5cqw; font-weight:600; background:linear-gradient(#7186a306,#7186a30d); border-bottom:1px solid var(--line)}
+.caption::before {content:""; position:absolute; left:3.6cqw; width:2cqw; height:2cqw; border-radius:50%; background:#ff6058; box-shadow:3.25cqw 0 #ffbd2e,6.5cqw 0 #28c840}
+.window:not(.front) .caption::before {background:#abb4c1; box-shadow:3.25cqw 0 #abb4c1,6.5cqw 0 #abb4c1}
+.caption svg {width:3.5cqw; height:3.5cqw; position:absolute; right:3.5cqw; color:var(--muted)}
+.note {padding:4.3cqw 5.5cqw}
+.note b {display:block; font-size:4.85cqw; letter-spacing:-.04em; margin-bottom:2.5cqw}
+.note p {font-size:2.9cqw; line-height:1.85; font-weight:480}
+.note time {font-variant-numeric:tabular-nums; color:var(--muted); margin-right:2.8cqw}
+.note .art {width:100%; height:21.4cqw; display:block; border-radius:1.6cqw; margin-bottom:2.3cqw}
+.note.list p {border-bottom:1px solid var(--line); line-height:3; display:flex; align-items:center; gap:2cqw}
+.list p::before {content:""; width:3cqw; height:3cqw; border:1.5px solid #9498a3; border-radius:50%}
+.list p:first-of-type::before {content:"✓"; font-size:2.4cqw; background:#ffb805; border-color:#ffb805; color:white; text-align:center; line-height:3cqw}
+#peek {position:absolute; width:218px; aspect-ratio:1.28; container-type:inline-size; pointer-events:none; box-shadow:0 8px 32px #0a1c5044,0 0 0 4px var(--bar); border-radius:10px}
+#peek .window {width:100%; height:100%; translate:none; opacity:1; border-radius:10px; box-shadow:none}
+footer {margin:0 auto; padding:20px 0 30px; gap:32px; font-size:14px; color:var(--muted)}
+dialog {background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:22px; box-shadow:0 24px 88px #08142d52; width:min(590px,92%); max-height:85svh; padding:30px; line-height:1.7; font-size:15px; overflow-wrap:anywhere}
+dialog::backdrop {background:#0a133d66; backdrop-filter:blur(8px)}
+dialog button.close {position:absolute; right:15px; top:15px; width:34px; height:34px; border-radius:50%; background:var(--line); font-size:21px; line-height:1}
+dialog a,#copy-sha {color:var(--accent)}
+dialog h2 {font-size:23px; margin-right:30px}
+dialog h3 {font-size:16px; margin-top:20px}
+dialog p,dialog code {margin-top:12px}
+#verify a {white-space:nowrap}
+#copy-sha {margin-top:6px}
+.warning {font-weight:650}
+dialog > code {display:block; user-select:all; white-space:pre-wrap; background:var(--line); border-radius:9px; padding:12px; font-size:13px}
+.sr {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+@media(max-width:1050px) {
+  main {width:92%; grid-template-columns:47% 51%; gap:2%}
+  .build,.security {font-size:12px}
+  .build {gap:0 6px}
+  .build span+span::before {margin-right:6px}
+  .primary {font-size:16px; padding:13px 22px}
 }
-@media(max-width:970px){
-  .strip {gap:8px; padding:10px; font-size:14px}
-  .strip button {padding:0 9px}
-  .switch,.group {gap:5px}
-  .install {grid-template-columns:32% 1fr; gap:5%}
-  .install-art {font-size:12px}
-  .install-art img,.folder {width:62px}
-  .actions svg {display:none}
+@media(max-width:800px) {
+  .wallpaper {height:72%; mask-image:linear-gradient(black 40%,transparent)}
+  main {display:flex; flex-direction:column-reverse; padding:70px 0 8px; gap:clamp(28px,5svh,52px); text-align:center}
+  .canvas {max-width:min(480px,max(265px,48svh)); width:96%; text-align:left}
+  h1 {font-size:clamp(52px,12vw,76px)}
+  .lead {font-size:18px; margin:12px auto 22px; max-width:24em}
+  .primary {margin:auto}
+  .build {justify-content:center; margin-top:14px}
+  footer {font-size:13px; gap:24px; padding:22px 0}
+  .hint {left:82%; transform:none; top:calc(100% + 8px); font-size:13px}
+  .hint svg {width:26px; height:26px}
+  .hint:lang(en) {left:72%}
+  .hint span {margin-top:10px}
 }
-@media(max-width:800px){
-  .strip {flex-wrap:wrap; justify-content:center}
-  .actions {display:none}
-  .canvas .front {width:66%; left:17%}
-  .canvas {height:39vw; min-height:220px}
-  .window {border-radius:9px}
-  .install {display:block}
-  .install-art {margin-bottom:32px; padding:20px 7%; font-size:14px}
-  .install-art img,.folder {width:70px}
-  section {margin:64px auto}
-  nav {gap:18px}
-  .hint {font-size:14px}
-  .uses {gap:3%}
-  .uses h3 {font-size:17px}
-  .build span:last-child {width:100%}
-  .build span:last-child::before {display:none}
+@media(max-width:560px) {
+  header {gap:3px; padding:5px 8px}
+  header img {width:26px}
+  .tools button {padding:0 5px}
+  .tools span,.workspace {display:none}
+  .workspace[aria-expanded=false] ~ .switch {display:flex}
+  .security a {display:inline-block; white-space:nowrap}
+  :lang(en) .security a {display:block; margin:3px auto 0}
+  footer {max-width:94%; gap:14px; flex-wrap:wrap; justify-content:center}
+  footer a {white-space:nowrap}
+  :lang(en) footer {font-size:11px; gap:6px 14px}
+  .switch {font-size:13px; padding:0 8px; gap:5px}
+  .tabs {gap:0}
+  .hint {left:67%; transform:none}
+  .hint:lang(en) {left:55%; font-size:11px; max-width:54vw}
+  .hint span {margin-top:8px}
+  .hint svg {flex-shrink:0}
+  .lead {font-size:clamp(15px,4.4vw,18px)}
+  .build,.security {font-size:clamp(11px,3.05vw,13px)}
+  dialog {padding:22px}
+  .window.front {box-shadow:0 12px 30px #0a1c503d,inset 0 0 0 1px var(--line)}
 }
-@media(max-width:690px){
-  header {height:62px; gap:4px}
-  nav {display:none}
-  .brand {font-size:19px}
-  .brand img {width:37px}
-  .intro {margin:22px auto 18px}
-  h1 {font-size:clamp(28px,8.35vw,45px)}
-  :lang(en) h1 {font-size:clamp(30px,8.9vw,46px)}
-  .lead {margin:12px auto 16px; max-width:28em; font-size:15px; line-height:1.6}
-  .lead:lang(en) span {display:inline}
-  .download {gap:17px}
-  .primary {font-size:15px; padding:11px 19px}
-  .guide {font-size:15px}
-  .build {gap:2px 7px; font-size:12px; margin-top:10px}
-  .build span+span::before {margin-right:7px}
-  .desk {border-radius:14px}
-  .strip {flex-direction:column; gap:4px; align-items:stretch; padding:7px}
-  .group {gap:4px}
-  .strip button {height:36px; padding:0 7px}
-  .switch {flex:1; justify-content:center}
-  .group-name {min-width:27%}
-  .canvas {min-height:0; height:52vw}
-  .canvas .window {width:70%; font-size:2.45cqw; top:9%}
-  .canvas .code:not(.front) {left:31%; top:21%}
-  .canvas .front {width:88%; left:6%; top:12%}
-  .window-title {font-size:2.6cqw}
-  .window-title::before {width:1.5cqw; box-shadow:2.35cqw 0 #ffbe2f,4.7cqw 0 #28c840}
-  .window:not(.front) .window-title::before {box-shadow:2.35cqw 0 #bac2ce,4.7cqw 0 #bac2ce}
-  .note b {font-size:3.8cqw}
-  .code pre {font-size:1.85cqw}
-  .hint {gap:4px; line-height:1.5; margin-bottom:6px; font-size:13px}
-  .hint>svg {display:none}
-  .hint button {padding:2px 4px; min-height:36px}
-  section {margin:40px auto}
-  .uses {grid-template-columns:1fr; gap:22px; margin-top:30px}
-  .uses h3 {margin-bottom:4px}
-  .uses p {padding-left:31px}
-  #faq,#install {padding-top:36px}
-  h2 {margin-bottom:20px}
-  section p {font-size:15px}
-  h3,summary {font-size:17px}
-  li {padding-left:36px}
-  li::before {width:25px; line-height:25px; font-size:14px}
-  .verify {padding:12px}
-  .verify code {font-size:12px}
-  footer {font-size:12px}
+@media(max-width:360px) {
+  #verify {font-size:13px}
+  .switch {font-size:12px; padding:0 5px}
+  .hint {left:56%}
+  .hint:lang(en) {left:50%}
+  .build {gap:0 4px}
+  .security a {margin-left:4px}
+  .build span+span::before {margin-right:4px}
 }
-@media(max-width:365px){
-  .strip button {padding:0 4px; font-size:12px}
-  .hint {font-size:12px}
-  .build {font-size:11px}
-  .download {gap:11px}
-}
-@media(prefers-reduced-motion:reduce){
-  * {transition:none!important; animation:none!important}
-}
+@media(prefers-reduced-motion:reduce) {* {transition:none!important}}
 </style>
 </head>
 <body id="top">
-<header>
-  <a class="brand" href="#top"><img alt="" class="icon">DeskPrism</a>
-  <nav>
-    <a href="#demo" data-en="Try the bar">体验顶栏</a>
-    <a href="#install" data-en="Installation">安装与权限</a>
-    <a href="#faq" data-en="FAQ">常见问题</a>
-  </nav>
+<svg class="wallpaper" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1=".7" x2="1" y2=".2">
+      <stop stop-color="var(--haze)"/><stop offset=".43" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--shade)"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".25" y1=".8" x2=".7" y2=".18">
+      <stop stop-color="#8d8aff" stop-opacity="0"/><stop offset=".42" stop-color="#7187ff" stop-opacity=".6"/>
+      <stop offset=".78" stop-color="#5476f5"/><stop offset="1" stop-color="#a1f6ff"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".4" y1=".4" x2=".83" y2=".86">
+      <stop stop-color="#437cfc" stop-opacity="0"/><stop offset=".54" stop-color="#35a9df" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#81ffea"/>
+    </linearGradient>
+    <linearGradient id="mist" x1=".6" y1=".18" x2=".69" y2="1">
+      <stop stop-color="var(--shine)" stop-opacity=".98"/><stop offset=".35" stop-color="var(--haze)" stop-opacity=".58"/><stop offset="1" stop-color="var(--sky)"/>
+    </linearGradient>
+    <linearGradient id="ray" x1=".25" y1="1" x2=".8" y2="0">
+      <stop stop-color="#c593ff" stop-opacity=".04"/><stop offset=".64" stop-color="#7b5cff" stop-opacity=".51"/><stop offset="1" stop-color="#172fbc" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v900H0z"/>
+  <path fill="url(#ray)" d="M1440 0H1040C1320 284 1080 427 605 680S-104 525-204 900h1644Z"/>
+  <path fill="url(#fold)" d="M1440 0h-210C1067 67 1014 351 819 543S289 797-90 703v197h1530Z"/>
+  <path fill="url(#light)" d="M1440 78C1105 257 872 768 451 815L0 900h1440Z"/>
+  <path fill="url(#mist)" d="M0 656C319 850 726 867 1102 626Q1305 493 1440 510V900H0Z"/>
+  <path fill="url(#sky)" opacity=".68" d="M1440 601C1136 549 815 933 179 900h1261Z"/>
+</svg>
+<header id="demo">
+  <img class="icon" width="30" alt="">
+  <div class="tabs" role="group" aria-label="切换备忘录窗口">
+    <button class="workspace" aria-expanded="true" aria-controls="deck notes" data-en="Trip">旅行</button>
+    <button class="switch" id="deck" aria-pressed="true" data-en="Itinerary">行程安排</button>
+    <button class="switch" id="notes" aria-pressed="false" data-en="Shot list">拍摄清单</button>
+    <div class="hint">
+      <svg class="line" viewBox="0 0 40 40" aria-hidden="true"><path d="M36 33Q11 36 8 5m-6 9 6-10 10 7"/></svg>
+      <span data-en="Click “Shot list” to switch notes.">点「拍摄清单」试试</span>
+    </div>
+  </div>
+  <div id="peek" hidden aria-hidden="true"></div>
   <div class="tools">
-    <button id="language" lang="en">
+    <button id="language" lang="en" aria-label="切换语言">
       <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
       <span>English</span>
     </button>
@@ -253,218 +198,91 @@ footer {padding:25px 0 40px; border-top:1px solid var(--line); font-size:14px; c
       <svg class="line sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
     </button>
   </div>
+
 </header>
 <main>
-  <div class="intro">
-    <h1 data-en="Turn Mac windows into tabs">把 Mac 窗口变成标签</h1>
-    <p class="lead"><span data-en="Drag a window to the top bar and switch between windows like browser tabs. ">把窗口拖到顶栏，像浏览器标签一样切换。</span><span data-en="Even two windows from the same app get their own tabs.">同一个应用的多个窗口，也能分开管理。</span></p>
-    <div class="download">
-      <a class="primary" href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.0/DeskPrism-1.1.0.dmg" download="DeskPrism-1.1.0.dmg" aria-describedby="build">
-        <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
-        <span data-en="Download for Mac">下载免费公测版</span>
-      </a>
-      <a class="guide" href="#install" data-en="Install guide">安装指南</a>
-    </div>
+  <div>
+    <h1>DeskPrism</h1>
+    <p class="lead" data-en="Turn Mac windows into tabs">把 Mac 窗口变成标签，点一下就切换。</p>
+    <a class="primary" href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.0/DeskPrism-1.1.0.dmg" download="DeskPrism-1.1.0.dmg" aria-describedby="build">
+      <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+      <span data-en="Download for Mac">下载免费公测版</span>
+    </a>
     <p class="build" id="build">
       <span>v1.1.0 · 4.34 MB</span>
       <span>macOS 13+</span>
       <span>Apple Silicon &amp; Intel</span>
-      <span id="signing" data-en="Self-signed locally, not notarized by Apple">本机自签，未经 Apple 公证</span>
     </p>
+    <p class="security"><span id="signing" data-en="Self-signed locally, not notarized by Apple">本机自签，未经 Apple 公证</span><a href="#verify" data-en="SHA-256">校验 SHA-256</a></p>
   </div>
-
-  <p class="public-info" lang="zh-Hans"><a href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.0/DeskPrism-1.1.0.dmg.sha256" download="DeskPrism-1.1.0.dmg.sha256">下载 .sha256</a> · <a href="#verify">核对 SHA-256</a> · <a href="#privacy">公测许可与隐私</a> · <a href="#feedback">问题反馈</a></p>
-
-  <figure id="demo">
-    <figcaption class="hint">
-      <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 10-7 1-4 7z"/></svg>
-      <span id="instructions">
-        <span data-en="Click “Shot list” to switch notes.">点「拍摄清单」，切换备忘录。</span>
-        <span hidden data-en="Click “Itinerary” to switch back.">点「行程安排」，切回原来的备忘录。</span>
-        <span hidden data-en="Click “Trip” to reveal its tabs.">点「旅行」，展开这组标签。</span>
-      </span>
-      <button id="reset"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg><span data-en="Reset">重置</span></button>
-    </figcaption>
-    <div class="desk">
-      <div class="strip" role="group" aria-labelledby="instructions">
-        <div class="group">
-          <button class="group-name" aria-expanded="true" aria-controls="deck notes" data-en="Trip">旅行</button>
-          <button class="switch" id="deck" aria-pressed="true" data-en="Itinerary">行程安排</button>
-          <button class="switch" id="notes" aria-pressed="false" data-en="Shot list">拍摄清单</button>
-        </div>
-        <div class="group">
-          <button class="group-name" aria-expanded="true" aria-controls="files code" data-en="Dev">开发</button>
-          <button class="switch" id="files" aria-pressed="false" data-en="Assets">素材库</button>
-          <button class="switch" id="code" aria-pressed="false" data-en="Editor">编辑器</button>
-        </div>
-        <div class="actions">
-          <button id="align"><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M3 3h18"/><rect x="4" y="7" width="16" height="14" rx="2"/></svg><span data-en="Align">对齐</span></button>
-        </div>
-      </div>
-      <div id="peek" hidden aria-hidden="true"></div>
-      <div class="canvas" aria-hidden="true">
-        <div class="window" data-window="files" style="--x:33%;--y:13%" hidden>
-          <div class="window-title" data-en="Assets">素材库</div>
-          <div class="window-body files">
-            <div data-en="Images">图片</div><div data-en="Icons">图标</div><div data-en="Type">字体</div>
-            <div data-en="Drafts">草稿</div><div data-en="Video">视频</div><div data-en="Export">导出</div>
-          </div>
-        </div>
-        <div class="window code" data-window="code" style="--x:44%;--y:13%">
-          <div class="window-title">Prism.swift</div>
-          <div class="window-body"><pre><em>import</em> SwiftUI
-
-<em>struct</em> Prism: View {
-    <em>var</em> body: some View {
-        Image(systemName: "diamond")
-            .foregroundStyle(.indigo)
-    }
-}</pre></div>
-        </div>
-        <div class="window" data-window="notes" style="--x:4%;--y:4%">
-          <div class="window-title" data-en="Notes — Shot list">备忘录 · 拍摄清单</div>
-          <div class="window-body note">
-            <div>
-              <b data-en="Shot list">拍摄清单</b>
-              <span class="check" data-en="✓　Sunrise over the lake">✓　湖面的日出</span><br>
-              <span data-en="○　Light through the trees">○　穿过松林的阳光</span><br>
-              <span data-en="○　A silhouette on the ridge">○　山脊上的剪影</span>
-            </div>
-          </div>
-        </div>
-        <div class="window front" data-window="deck" style="--x:22%;--y:11%">
-          <div class="window-title" data-en="Notes — Itinerary">备忘录 · 行程安排</div>
-          <div class="window-body note">
-            <div>
-              <b data-en="A day in the Alps">山间一日游</b>
-              <span data-en="06:30　Sunrise at the lake">06:30　去湖边看日出</span><br>
-              <span data-en="10:00　Pine forest walk">10:00　穿过松林步道</span><br>
-              <span data-en="15:30　Hike to the ridge">15:30　登上山脊</span>
-            </div>
-            <svg viewBox="0 0 500 300" preserveAspectRatio="xMaxYMid slice">
-                <defs>
-                  <linearGradient id="sunset" x2=".25" y2="1"><stop stop-color="#ffc49f"/><stop offset=".52" stop-color="#ffdfb9"/><stop offset="1" stop-color="#f8927a"/></linearGradient>
-                  <linearGradient id="peak" x2=".5" y2="1"><stop stop-color="#95588d"/><stop offset="1" stop-color="#36376e"/></linearGradient>
-                </defs>
-                <path fill="url(#sunset)" d="M0 0h500v300H0z"/>
-                <circle cx="372" cy="94" r="60" fill="#fff8d7"/>
-                <path fill="#ef9c8d" d="m0 174 53-8 59 8 68-27 32 7 77-40 47 25 47-19 29 7 88-66v239H0z"/>
-                <path fill="#d77582" d="m0 142 83 38 50-8 96 32 123-64 41 7 107-51v204H0z"/>
-                <path fill="url(#peak)" d="m0 205 86 11 99-27 63 5 114-100 37 30 19-5 82 56v125H0z"/>
-                <path fill="#ffd4ae" d="m362 94-47 80 5-26-20 15 19-31zm0 0 37 30 19-5-23 12-4 15z"/>
-                <path fill="#39356a" d="m0 174 60 4 45 25 80 6 64 30 251-91v152H0z"/>
-                <path fill="#ffad88" d="M40 239h401l-160 61H70z"/>
-                <path fill="#27294d" d="m0 211 91 18 45 10 85 6-123 8 83 8 50 39H0zm500-21-62 32-111 21 84 2-129 19-71 36h289z"/>
-                <path stroke="#ffedbc" stroke-width="2" d="M234 245h51m-63 5h58m-80 7h46m-20 8h39m-44 8h17"/>
-                <path d="M268 42q7-2 11 4 1-7 10-9m5 18q6-1 9 4 1-6 9-8" fill="none" stroke="#573853" stroke-width="2"/>
-            </svg>
-          </div>
-        </div>
+  <figure class="canvas" aria-hidden="true">
+    <div class="window" data-window="notes">
+      <div class="caption"><span data-en="Notes — Shot list">备忘录 · 拍摄清单</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V9M10 14l1-4L20 1l3 3-9 9z"/></svg></div>
+      <div class="note list">
+        <b data-en="Shot list">拍摄清单</b>
+        <p data-en="Sunrise over the lake">湖面的日出</p>
+        <p data-en="Light through the trees">穿过松林的阳光</p>
+        <p data-en="A silhouette on the ridge">山脊上的剪影</p>
       </div>
     </div>
-    <div class="sr" role="status"></div>
+    <div class="window front" data-window="deck">
+      <div class="caption"><span data-en="Notes — Itinerary">备忘录 · 行程安排</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V9M10 14l1-4L20 1l3 3-9 9z"/></svg></div>
+      <div class="note">
+        <svg class="art" viewBox="0 50 500 146" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sunset" x2=".25" y2="1"><stop stop-color="#ffc49f"/><stop offset=".52" stop-color="#ffdfb9"/><stop offset="1" stop-color="#f8927a"/></linearGradient>
+            <linearGradient id="peak" x2=".5" y2="1"><stop stop-color="#95588d"/><stop offset="1" stop-color="#36376e"/></linearGradient>
+          </defs>
+          <path fill="url(#sunset)" d="M0 0h500v300H0z"/>
+          <circle cx="372" cy="100" r="43" fill="#fff8d7"/>
+          <path fill="#ef9c8d" d="m0 174 53-8 59 8 68-27 32 7 77-40 47 25 47-19 29 7 88-66v239H0z"/>
+          <path fill="#d77582" d="m0 142 83 38 50-8 96 32 123-64 41 7 107-51v204H0z"/>
+          <path fill="url(#peak)" d="m0 205 86 11 99-27 63 5 114-100 37 30 19-5 82 56v125H0z"/>
+          <path fill="#ffd4ae" d="m362 94-47 80 5-26-20 15 19-31zm0 0 37 30 19-5-23 12-4 15z"/>
+          <path fill="#39356a" d="m0 174 60 4 45 25 80 6 64 30 251-91v152H0z"/>
+          <path fill="#ffad88" d="M40 239h401l-160 61H70z"/>
+          <path fill="#27294d" d="m0 211 91 18 45 10 85 6-123 8 83 8 50 39H0zm500-21-62 32-111 21 84 2-129 19-71 36h289z"/>
+          <path stroke="#ffedbc" stroke-width="2" d="M234 245h51m-63 5h58m-80 7h46m-20 8h39m-44 8h17"/>
+          <path d="M268 79q7-2 11 4 1-7 10-9m5 18q6-1 9 4 1-6 9-8" fill="none" stroke="#573853" stroke-width="2"/>
+        </svg>
+        <b data-en="A day in the Alps">山间一日游</b>
+        <p><time>06:30</time><span data-en="Sunrise at the lake">去湖边看日出</span></p>
+        <p><time>10:00</time><span data-en="Pine forest walk">穿过松林步道</span></p>
+        <p><time>15:30</time><span data-en="Hike to the ridge">登上山脊</span></p>
+      </div>
+    </div>
   </figure>
-
-  <section class="uses">
-    <div>
-      <h3>
-        <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="m9 12 3 3 3-3"/></svg>
-        <span data-en="Fold away a project">按项目折叠</span>
-      </h3>
-      <p data-en="Click “Dev” to hide its tabs while you plan your trip. The windows stay open.">点「开发」收起整组标签，窗口依然开着。</p>
-    </div>
-    <div>
-      <h3>
-        <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span data-en="Peek before switching">先预览，再切换</span>
-      </h3>
-      <p data-en="Hover over “Itinerary” to check the departure time. In this demo, you can also hold a tab or focus it with Tab.">悬停在「行程安排」上看出发时间。演示中也可长按或用 Tab 键聚焦。</p>
-    </div>
-    <div>
-      <h3>
-        <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <span data-en="Find any window">用快捷键找窗口</span>
-      </h3>
-      <p><span data-en="In DeskPrism, press ">在应用里按 </span><kbd>⌃⌥F</kbd><span data-en=" and type “shot” to find “Shot list”, even if it isn’t pinned.">，输入「拍摄」找清单。没固定的窗口也能搜到。</span></p>
-    </div>
-  </section>
-
-  <section class="install" id="install">
-    <div>
-      <h2 data-en="Install &amp; permissions">安装与权限</h2>
-      <div class="install-art" aria-hidden="true">
-        <div><img class="icon" alt="">DeskPrism</div>
-        <svg class="line" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
-        <div>
-          <svg class="folder" viewBox="0 0 80 80">
-            <defs><linearGradient id="folderFill" x2="0" y2="1"><stop stop-color="#84deff"/><stop offset="1" stop-color="#289eef"/></linearGradient></defs>
-            <path fill="#338fd9" d="M4 18q0-5 5-5h20l8 6h34q5 0 5 5v39H4Z"/>
-            <rect x="4" y="23" width="72" height="44" rx="5" fill="url(#folderFill)"/>
-            <path d="m28 56 16-27m-7 0 15 27M25 50h31" fill="none" stroke="#1574b8" stroke-width="4.2" stroke-linecap="round"/>
-          </svg>
-          <span data-en="Applications">应用程序</span>
-        </div>
-      </div>
-    </div>
-    <ol>
-      <li>
-        <h3 data-en="Check the download">核对下载文件</h3>
-        <p data-en="Another Mac can’t verify the developer from this local signature. In Terminal, run the command in the download folder. Proceed only if you trust the source and the SHA-256 matches a trusted copy.">其他 Mac 无法凭本机自签证书确认开发者身份。在下载目录用「终端」运行下方命令。仅当来源可信且 SHA-256 与可信副本一致时继续。</p>
-        <div class="verify" id="verify">
-          <b data-en="DMG · 4,335,209 bytes">DMG · 4,335,209 字节</b>
-          <p>将安装包和校验文件放在下载目录，在终端执行以下命令。显示 <strong>OK</strong> 表示两份文件匹配，若报错或不匹配，请停止安装。</p>
-          <code>cd ~/Downloads &amp;&amp; shasum -a 256 -c DeskPrism-1.1.0.dmg.sha256</code>
-          <p>也可以在安装包所在目录运行以下命令，与下方哈希逐位核对。</p>
-          <code>shasum -a 256 DeskPrism-1.1.0.dmg</code>
-          <b>SHA-256 · <a href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.0/DeskPrism-1.1.0.dmg.sha256">下载校验文件</a> · <button id="copy-sha" type="button" aria-live="polite">复制哈希</button></b>
-          <code id="sha">bcc8fc75c63dbb7a62146459bcd7d8c5606b15b731e038299486e39bc48306da</code>
-        </div>
-      </li>
-      <li>
-        <h3 data-en="Drag DeskPrism into Applications">将 DeskPrism 拖入「应用程序」</h3>
-        <p data-en="Quit any running copy first. Open the DMG and drag DeskPrism onto the Applications shortcut. Eject the disk image, then open DeskPrism from Applications.">升级前先退出旧版。打开 DMG，将图标拖到「应用程序」快捷方式上。推出磁盘映像，再从「应用程序」打开 DeskPrism。</p>
-      </li>
-      <li>
-        <h3 data-en="Read any security alert carefully">留意首次打开时的安全提示</h3>
-        <p class="warning" data-en="Stop if the app is damaged, may harm your Mac or is flagged as malware.">如果提示应用已损坏、会损坏电脑或包含恶意软件，请停止安装。</p>
-        <p><span data-en="If the only issue is an unidentified developer or missing notarization, first confirm that the source is trustworthy and the file is unmodified. If macOS offers Open Anyway for DeskPrism in System Settings → Privacy &amp; Security, you can select it and confirm Open for this app alone. If the option is unavailable, stop. ">若仅提示无法验证开发者或未公证，请先确认来源可信且文件未经篡改。仅当「系统设置 → 隐私与安全性」中出现 DeskPrism 对应的「仍要打开」时，才可点按并确认「打开」，只为此应用添加例外。没有此选项请停止。</span> <a href="https://support.apple.com/zh-cn/102445" rel="noreferrer" data-en="Apple’s guide (online)">Apple 安全指南（需联网）</a></p>
-      </li>
-      <li>
-        <h3 data-en="Choose permissions">按需授权</h3>
-        <p data-en="Use the prism in the menu bar to add the active app. Click ☰ to create a workspace. Switch and group apps without granting permissions.">从菜单栏的棱镜图标加入当前应用，点顶栏「☰」新建工作区。切换应用和分组无需授权。</p>
-        <p data-en="Grant Accessibility to pin individual windows, search or arrange them. Screen Recording is optional and enables hover previews. Previewing an app tab also uses Accessibility to locate the window.">拖入独立窗口、搜索和布局需要「辅助功能」。可选的「屏幕录制」用于悬停预览，预览应用标签还需「辅助功能」定位窗口。</p>
-      </li>
-    </ol>
-  </section>
-  <section id="faq">
-    <h2 data-en="Frequently asked questions">常见问题</h2>
-    <details>
-      <summary>打开后没有程序坞图标，从哪里开始？</summary>
-      <p>找菜单栏的棱镜图标，先把当前应用加入顶栏。首次创建配置时会显示可跳过的引导。想再看一次，点「偏好设置 → 常规 → 重看使用引导」。窗口全屏时顶栏可能自动隐藏，退出全屏再试。</p>
-    </details>
-    <details>
-      <summary>已经打开权限，为什么还是拖不进窗口或看不到预览？</summary>
-      <p>请退出旧版，确认从「应用程序」打开的是同一份 DeskPrism。在「隐私与安全性」中按需添加它并启用对应权限，按系统提示重启应用，再到「偏好设置 → 权限」重新检测。部分受保护的窗口可能无法预览。</p>
-    </details>
-    <details>
-      <summary>如何升级并保留工作区？</summary>
-      <p>先在「常规」导出配置并妥善保管。旧版没有更新源时，退出应用，手动安装新版，原配置会继续使用。升级后请重新检查权限。从 1.1.0 起，可从「软件更新」手动检查，也可自行开启每日检查。看到蓝点后可查看版本和日志，确认后才会下载安装。</p>
-    </details>
-    <details>
-      <summary data-en="What if two windows have the same title?">窗口同名时怎么区分？</summary>
-      <p data-en="DeskPrism adds a number to each matching window tab. Right-click a tab to give it a name of your own.">同名的窗口标签会自动加上不同编号。也可以右键标签，改成自己好记的名字。</p>
-    </details>
-    <details>
-      <summary data-en="Will my workspace remember its layout?">工作区能记住窗口布局吗？</summary>
-      <p data-en="Right-click a group name to save its layout. Restore it from the same menu when you return. Switching groups alone leaves windows where they are.">右键组名选择「保存此布局」，回来时从同一菜单选择「恢复此布局」。每组可保存一套，单纯切换分组不会移动窗口。</p>
-    </details>
-    <details>
-      <summary>怎样停用或卸载？</summary>
-      <p>在「常规」关闭登录启动，退出应用，在系统设置中撤销权限，移除应用。配置与备份仍保留在本机，如不再需要可自行清理下方目录和另存的导出文件。卸载不会移除已公开提交的反馈。</p>
-    </details>
-  </section>
-  <section id="privacy">
-    <h2>公测许可与隐私</h2>
+  <span class="sr" role="status"></span>
+</main>
+<footer>
+  <a href="#install" data-en="Install &amp; permissions">安装与权限</a>
+  <a href="#privacy" data-en="Privacy">隐私与许可</a>
+  <a href="#feedback" data-en="GitHub Issues">问题反馈</a>
+</footer>
+<dialog id="verify" aria-labelledby="verify-title">
+  <button type="button" class="close" aria-label="关闭" autofocus>×</button>
+  <h2 id="verify-title">SHA-256</h2>
+  <p><b data-en="DMG · 4,335,209 bytes">DMG · 4,335,209 字节</b> · <a href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.0/DeskPrism-1.1.0.dmg.sha256">下载 .sha256</a></p>
+  <code id="sha">bcc8fc75c63dbb7a62146459bcd7d8c5606b15b731e038299486e39bc48306da</code>
+  <button id="copy-sha" type="button" aria-live="polite">复制哈希</button>
+  <p data-en="Another Mac can’t verify the developer from this local signature. In Terminal, run the command in the download folder. Proceed only if you trust the source and the SHA-256 matches a trusted copy.">请先确认来源可信。将两个文件放在「下载」目录，打开终端执行下方命令。显示 OK 表示匹配，报错或不匹配请停止安装。</p>
+  <code>cd ~/Downloads &amp;&amp; shasum -a 256 -c DeskPrism-1.1.0.dmg.sha256</code>
+</dialog>
+<dialog id="install" aria-labelledby="install-title">
+  <button type="button" class="close" aria-label="关闭" autofocus>×</button>
+  <h2 id="install-title"><span data-en="Install &amp; permissions">安装与权限</span></h2>
+  <h3 data-en="Drag DeskPrism into Applications">将 DeskPrism 拖入「应用程序」</h3>
+  <p data-en="Quit any running copy first. Open the DMG and drag DeskPrism onto the Applications shortcut. Eject the disk image, then open DeskPrism from Applications.">升级前先退出旧版。打开 DMG，将图标拖到「应用程序」快捷方式上。推出磁盘映像，再从「应用程序」打开 DeskPrism。</p>
+  <h3 data-en="Read any security alert carefully">留意首次打开时的安全提示</h3>
+  <p class="warning" data-en="Stop if the app is damaged, may harm your Mac or is flagged as malware.">如果提示应用已损坏、会损坏电脑或包含恶意软件，请停止安装。</p>
+  <p><span data-en="If the only issue is an unidentified developer or missing notarization, first confirm that the source is trustworthy and the file is unmodified. If macOS offers Open Anyway for DeskPrism in System Settings → Privacy &amp; Security, you can select it and confirm Open for this app alone. If the option is unavailable, stop. ">若仅提示无法验证开发者或未公证，请先确认来源可信且文件未经篡改。仅当「系统设置 → 隐私与安全性」中出现 DeskPrism 对应的「仍要打开」时，才可点按并确认「打开」，只为此应用添加例外。没有此选项请停止。</span> <a href="https://support.apple.com/zh-cn/102445" rel="noreferrer" data-en="Apple’s guide (online)">Apple 安全指南（需联网）</a></p>
+  <h3 data-en="Choose permissions">按需授权</h3>
+  <p data-en="Use the prism in the menu bar to add the active app. Click ☰ to create a workspace. Switch and group apps without granting permissions.">从菜单栏的棱镜图标加入当前应用，点顶栏「☰」新建工作区。切换应用和分组无需授权。</p>
+  <p data-en="Grant Accessibility to pin individual windows, search or arrange them. Screen Recording is optional and enables hover previews. Previewing an app tab also uses Accessibility to locate the window.">拖入独立窗口、搜索和布局需要「辅助功能」。可选的「屏幕录制」用于悬停预览，预览应用标签还需「辅助功能」定位窗口。</p>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <button type="button" class="close" aria-label="关闭" autofocus>×</button>
+  <h2 id="privacy-title">公测许可与隐私</h2>
     <p>GitHub 账号 ljbclannad 提供 DeskPrism 1.1.0 免费公测版。可在自己的 Mac 上免费安装、使用并为自用备份，无需注册 DeskPrism 账号，不设到期日。未来版本可能收费，可自行选择是否升级。公测版本可能出现故障，建议先备份配置。</p>
     <p>公测许可仅适用于本版新增的自有内容，不另行授予其修改、再分发或销售权。历史版本及沿用代码的 MIT 权利不变，Sparkle 等组件保留原许可。应用包的 Contents/Resources 目录附有<a href="./公测许可与隐私说明.txt">公测许可与隐私说明</a>、LICENSE 和 Sparkle-LICENSE。</p>
     <h3>标题和预览</h3>
@@ -473,14 +291,13 @@ footer {padding:25px 0 40px; border-top:1px solid var(--line); font-size:14px; c
     <h3>状态检测与联网</h3>
     <p>状态灯默认关闭。开启后按应用设置读取界面标题、值和描述等文本，可能包含消息内容。可选的 Orca 探针会调用本机 <code>orca agent list --json</code>，其行为取决于本机 Orca，失败时可能改用辅助功能。</p>
     <p>DeskPrism 不内置使用统计，不自动上传窗口内容、配置或日志。检查更新会访问 GitHub Pages，下载由 GitHub 提供，请求可能包含 IP 地址和客户端版本。每日检查默认关闭。网页使用虚构示例，未加入统计脚本。Pages 会为安全目的记录访问者 IP 地址，详见 <a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 隐私声明</a>。</p>
-  </section>
-  <section id="feedback">
-    <h2>问题反馈</h2>
+</dialog>
+<dialog id="feedback" aria-labelledby="feedback-title">
+  <button type="button" class="close" aria-label="关闭" autofocus>×</button>
+  <h2 id="feedback-title">问题反馈</h2>
     <p>请说明 DeskPrism 版本、macOS 版本、芯片类型、复现步骤、预期和实际结果。用虚构的应用名称和文档标题重现问题，勿附原始配置、日志、工作截图或密钥。</p>
     <p><a href="https://github.com/ljbclannad/desk-prism-releases/issues" rel="noreferrer">前往 GitHub Issues 反馈 ↗</a>　提交需登录 GitHub，账号名和内容公开可见。</p>
-  </section>
-</main>
-<footer><span>DeskPrism · 免费公测</span><a href="#top" data-en="Back to top ↑">返回顶部 ↑</a></footer>
+</dialog>
 <script>
 const copyHash = document.getElementById('copy-sha');
 copyHash.onclick = async () => {
@@ -516,6 +333,7 @@ language.onclick = () => {
   statusLine.textContent = '';
   english = !english;
   root.lang = english ? 'en' : 'zh-Hans';
+  language.ariaLabel = english ? '简体中文' : '切换语言';
   language.lang = english ? 'zh-Hans' : 'en';
   language.querySelector('span').textContent = english ? '简体中文' : 'English';
   document.title = english ? 'DeskPrism — A window bar for Mac' : 'DeskPrism — Mac 窗口顶栏';
@@ -523,110 +341,75 @@ language.onclick = () => {
   updateThemeLabel();
 };
 
-const canvas = document.querySelector('.canvas');
-const desk = document.querySelector('.desk');
-const groups = document.querySelectorAll('.group-name');
-const tabs = document.querySelectorAll('.switch');
-const peek = document.querySelector('#peek');
 const statusLine = document.querySelector('[role="status"]');
-const panels = [...canvas.children];
-const [switchHint, backHint, expandHint] = document.querySelector('#instructions').children;
+const workspace = document.querySelector('.workspace');
+const hint = document.querySelector('.hint');
+const peek = document.querySelector('#peek');
+const tabs = document.querySelectorAll('.switch');
+const windows = document.querySelectorAll('.window');
 let previewTimer;
-function updateHint() {
-  const collapsed = groups[0].getAttribute('aria-expanded') === 'false';
-  const onList = document.querySelector('#notes').getAttribute('aria-pressed') === 'true';
-  expandHint.hidden = !collapsed;
-  switchHint.hidden = collapsed || onList;
-  backHint.hidden = collapsed || !onList;
-}
 function hidePreview() {
   clearTimeout(previewTimer);
   peek.hidden = true;
   peek.replaceChildren();
 }
-function showPreview(tab, panel) {
-  hidePreview();
-  previewTimer = setTimeout(() => {
-    const mini = panel.cloneNode(true);
-    mini.hidden = false;
-    mini.querySelector('defs')?.remove();
-    peek.replaceChildren(mini);
-    peek.hidden = false;
-    const target = tab.getBoundingClientRect();
-    const frame = desk.getBoundingClientRect();
-    const left = target.left - frame.left + (target.width - peek.offsetWidth) / 2;
-    peek.style.left = Math.max(6, Math.min(left, frame.width - peek.offsetWidth - 6)) + 'px';
-    peek.style.top = target.bottom - frame.top + 10 + 'px';
-  }, 350);
-}
-function selectPanel(panel) {
-  hidePreview();
-  canvas.classList.remove('aligned');
-  for (const item of panels) item.classList.toggle('front', item === panel);
-  for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.id === panel?.dataset.window));
-  updateHint();
-  if (panel) {
-    panel.hidden = false;
-    canvas.append(panel);
-    statusLine.textContent = (english ? 'Active window: ' : '当前窗口为') + panel.firstElementChild.textContent;
-  } else {
-    statusLine.textContent = english ? 'All windows minimized' : '已最小化全部窗口';
-  }
-  document.querySelector('#align').disabled = !panel;
-}
-for (const group of groups) {
-  group.onclick = () => {
-    hidePreview();
-    group.setAttribute('aria-expanded', String(group.getAttribute('aria-expanded') !== 'true'));
-    updateHint();
-  };
-}
+workspace.onclick = () => {
+  workspace.setAttribute('aria-expanded', String(workspace.getAttribute('aria-expanded') !== 'true'));
+  hint.hidden = true;
+};
 for (const tab of tabs) {
-  const panel = panels.find(item => item.dataset.window === tab.id);
+  const panel = document.querySelector('[data-window="' + tab.id + '"]');
+  tab.onclick = panel.onclick = () => {
+    hidePreview();
+    workspace.setAttribute('aria-expanded', 'true');
+    hint.hidden = true;
+    for (const button of tabs) button.setAttribute('aria-pressed', String(button === tab));
+    for (const item of windows) item.classList.toggle('front', item === panel);
+    statusLine.textContent = panel.querySelector('.caption').textContent;
+  };
   tab.onpointerenter = event => {
-    if (event.pointerType === 'mouse') showPreview(tab, panel);
+    if (event.pointerType !== 'mouse') return;
+    hidePreview();
+    previewTimer = setTimeout(() => {
+      const mini = panel.cloneNode(true);
+      mini.querySelector('defs')?.remove();
+      peek.replaceChildren(mini);
+      peek.hidden = false;
+      const rect = tab.getBoundingClientRect();
+      const left = rect.left + (rect.width - peek.offsetWidth) / 2;
+      peek.style.left = Math.max(6, Math.min(left, innerWidth - peek.offsetWidth - 6)) + 'px';
+      peek.style.top = rect.bottom + scrollY + 12 + 'px';
+    }, 350);
   };
-  tab.onfocus = () => {
-    if (tab.matches(':focus-visible')) showPreview(tab, panel);
-  };
-  let held = false;
-  tab.onpointerdown = event => {
-    held = false;
-    if (event.pointerType === 'touch') showPreview(tab, panel);
-  };
-  tab.onpointerup = event => {
-    if (event.pointerType === 'touch') {
-      held = !peek.hidden;
-      hidePreview();
-    }
-  };
-  tab.onpointercancel = tab.onpointerleave = tab.onblur = hidePreview;
-  tab.onclick = event => {
-    if (held && event.detail) return;
-    if (panel.classList.contains('front')) {
-      panel.hidden = true;
-      selectPanel([...canvas.children].reverse().find(item => !item.hidden));
-    } else {
-      selectPanel(panel);
-    }
-  };
+  tab.onpointerleave = tab.onpointercancel = hidePreview;
 }
+window.addEventListener('resize', hidePreview);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') hidePreview();
 });
-window.addEventListener('resize', hidePreview);
-document.querySelector('#align').onclick = () => {
-  canvas.classList.add('aligned');
-  statusLine.textContent = english ? 'Window aligned below the bar' : '窗口已对齐到顶栏下方';
-};
-document.querySelector('#reset').onclick = () => {
-  for (const group of groups) group.setAttribute('aria-expanded', 'true');
-  for (const panel of panels) {
-    panel.hidden = panel.dataset.window === 'files';
-    canvas.append(panel);
+
+// 让应用内的隐私链接和旧校验链接直接打开相应说明。
+const dialogs = document.querySelectorAll('dialog');
+function showSection() {
+  for (const dialog of dialogs) {
+    if ('#' + dialog.id === location.hash) dialog.showModal();
+    else if (dialog.open) dialog.close();
   }
-  selectPanel(panels.at(-1));
-};
+}
+for (const dialog of dialogs) {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclose = () => {
+    copyHash.textContent = '复制哈希';
+    if (location.hash === '#' + dialog.id) history.replaceState(null, '', location.pathname + location.search);
+  };
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  };
+}
+window.addEventListener('hashchange', showSection);
+showSection();
 </script>
 </body>
 </html>
