@@ -5,17 +5,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>DeskPrism</title>
         <sparkle:bundleIdentifier>com.ljbclannad.deskprism</sparkle:bundleIdentifier>
         <item>
-            <title>1.1.2</title>
-            <pubDate>Fri, 01 Jan 2027 21:19:33 +0800</pubDate>
-            <sparkle:version>1.1.2</sparkle:version>
-            <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
+            <title>1.1.3</title>
+            <pubDate>Fri, 01 Jan 2027 21:56:40 +0800</pubDate>
+            <sparkle:version>1.1.3</sparkle:version>
+            <sparkle:shortVersionString>1.1.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<p>修复等待重开时切换应用后被抢回焦点、切换窗口后旧操作仍移动窗口的问题。添加和恢复窗口时会检查顶栏所在桌面，减少顶栏误隐藏和遮挡。</p><p>Fixes an issue where a window reopening in the background could steal focus after you switched apps. Switching windows now cancels pending moves. When adding or restoring a window, DeskPrism checks which Space the top bar is on to keep it visible and clear of the window.</p>
+            <description><![CDATA[<p>当应用没有标准窗口，且唯一的窗口是已最小化的非模态对话框时，点击应用标签也能将它还原。还原窗口时，DeskPrism 会多等一会儿，减少应用解除隐藏后因动画尚未结束而提示「无法置前该窗口」的情况。</p><p>Clicking an app tab now restores a minimized nonmodal dialog when it is the app’s only window. DeskPrism waits longer for windows to come forward during restoration, reducing premature error messages when an app comes out of hiding.</p>
 ]]></description>
-            <enclosure url="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.2/DeskPrism-1.1.2.dmg" length="4359954" type="application/octet-stream" sparkle:edSignature="CMekVFz41bxiNeXfnun7u2jG887HKtcbArq6b8YYrFSuCOOSoSGD9UcaF/aiIWUUmrQHcnHUzvZviYErpvxXAg=="></enclosure>
+            <enclosure url="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.3/DeskPrism-1.1.3.dmg" length="4361527" type="application/octet-stream" sparkle:edSignature="4VvbglGR+UdJ8jsBrHwyCqga8koctIjRehlS4CcEfKBHO1LOSApEJx7W6PcfMoPVfGsgz6jqIv7DUt7m/gn6Ag=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: HUGDiKPBo081uqDaq++9PlZh9qIao0BBhwoOEIrbJSEvdnxqVGbEZHZBgBoIeSG2w5MX/YwkmZSdsK1NjwHJBw==
-length: 1676
+edSignature: XnCd6ifgWyug8mDzzpAR+Bm0UAOQMkwWp/B5KkozwhwxO60C+JH6xKfeaerqdaeB0YZH8P+Pa8g3RiUjw7ybAw==
+length: 1721
 -->

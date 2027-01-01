@@ -323,12 +323,12 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
   <div>
     <h1>DeskPrism</h1>
     <p class="lead" data-en="Turn Mac windows into tabs">把 Mac 窗口变成标签，点一下就切换。</p>
-    <a class="primary" href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.2/DeskPrism-1.1.2.dmg" download="DeskPrism-1.1.2.dmg" aria-describedby="build">
+    <a class="primary" href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.3/DeskPrism-1.1.3.dmg" download="DeskPrism-1.1.3.dmg" aria-describedby="build">
       <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
       <span data-en="Download for Mac">下载免费公测版</span>
     </a>
     <p class="build" id="build">
-      <span>v1.1.2 · 4.36 MB</span>
+      <span>v1.1.3 · 4.36 MB</span>
       <span>macOS 13+</span>
       <span>Apple Silicon &amp; Intel</span>
     </p>
@@ -410,18 +410,18 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
 <dialog id="verify" aria-labelledby="verify-title">
   <button type="button" class="close" aria-label="关闭" autofocus>×</button>
   <h2 id="verify-title">SHA-256</h2>
-  <p><b data-en="DMG · 4,359,954 bytes">DMG · 4,359,954 字节</b> · <a href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.2/DeskPrism-1.1.2.dmg.sha256" data-en="Download .sha256">下载 .sha256</a></p>
-  <code id="sha">a64dca78bf94069dfaa3e62ac26fdcf73792eecb1512b141a5f955132d819665</code>
+  <p><b data-en="DMG · 4,361,527 bytes">DMG · 4,361,527 字节</b> · <a href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.3/DeskPrism-1.1.3.dmg.sha256" data-en="Download .sha256">下载 .sha256</a></p>
+  <code id="sha">926b8c9ac080f416f2ccba830db95650d3d34c83159b14587117050918973aaa</code>
   <button id="copy-sha" type="button" aria-live="polite">复制哈希</button>
   <p data-en="Another Mac can’t verify the developer from this local signature. In Terminal, run the command in the download folder. Proceed only if you trust the source and the SHA-256 matches a trusted copy.">请先确认来源可信。将两个文件放在「下载」目录，打开终端执行下方命令。显示 OK 表示匹配，报错或不匹配请停止安装。</p>
-  <code>cd ~/Downloads &amp;&amp; shasum -a 256 -c DeskPrism-1.1.2.dmg.sha256</code>
+  <code>cd ~/Downloads &amp;&amp; shasum -a 256 -c DeskPrism-1.1.3.dmg.sha256</code>
 </dialog>
 <dialog id="install" aria-labelledby="install-title">
   <button type="button" class="close" aria-label="关闭" autofocus>×</button>
   <h2 id="install-title"><span data-en="Install &amp; permissions">安装与权限</span></h2>
   <p><span id="signing" data-en="Self-signed locally, not notarized by Apple">本机自签，未经 Apple 公证</span> · <a href="#verify" data-en="SHA-256">校验 SHA-256</a></p>
-  <h3 data-en="What’s new in 1.1.2">1.1.2 更新说明</h3>
-  <p data-en="Fixes an issue where a window reopening in the background could steal focus after you switched apps. Switching windows now cancels pending moves. When adding or restoring a window, DeskPrism checks which Space the top bar is on to keep it visible and clear of the window.">修复等待重开时切换应用后被抢回焦点、切换窗口后旧操作仍移动窗口的问题。添加和恢复窗口时会检查顶栏所在桌面，减少顶栏误隐藏和遮挡。</p>
+  <h3 data-en="What’s new in 1.1.3">1.1.3 更新说明</h3>
+  <p data-en="Clicking an app tab now restores a minimized nonmodal dialog when it is the app’s only window. DeskPrism waits longer for windows to come forward during restoration, reducing premature error messages when an app comes out of hiding.">当应用没有标准窗口，且唯一的窗口是已最小化的非模态对话框时，点击应用标签也能将它还原。还原窗口时，DeskPrism 会多等一会儿，减少应用解除隐藏后因动画尚未结束而提示「无法置前该窗口」的情况。</p>
   <h3 data-en="Drag DeskPrism into Applications">将 DeskPrism 拖入「应用程序」</h3>
   <p data-en="Quit any running copy first. Open the DMG and drag DeskPrism onto the Applications shortcut. Eject the disk image, then open DeskPrism from Applications.">升级前先退出旧版。打开 DMG，将图标拖到「应用程序」快捷方式上。推出磁盘映像，再从「应用程序」打开 DeskPrism。</p>
   <h3 data-en="Read any security alert carefully">留意首次打开时的安全提示</h3>
@@ -434,7 +434,7 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
 <dialog id="privacy" aria-labelledby="privacy-title">
   <button type="button" class="close" aria-label="关闭" autofocus>×</button>
   <h2 id="privacy-title">公测许可与隐私</h2>
-    <p>GitHub 账号 ljbclannad 提供 DeskPrism 1.1.2 免费公测版。可在自己的 Mac 上免费安装、使用并为自用备份，无需注册 DeskPrism 账号，不设到期日。未来版本可能收费，可自行选择是否升级。公测版本可能出现故障，建议先备份配置。</p>
+    <p>GitHub 账号 ljbclannad 提供 DeskPrism 1.1.3 免费公测版。可在自己的 Mac 上免费安装、使用并为自用备份，无需注册 DeskPrism 账号，不设到期日。未来版本可能收费，可自行选择是否升级。公测版本可能出现故障，建议先备份配置。</p>
     <p>公测许可仅适用于本版新增的自有内容，不另行授予其修改、再分发或销售权。历史版本及沿用代码的 MIT 权利不变，Sparkle 等组件保留原许可。应用包的 Contents/Resources 目录附有<a href="./公测许可与隐私说明.txt">公测许可与隐私说明</a>、LICENSE 和 Sparkle-LICENSE。</p>
     <h3>标题和预览</h3>
     <p>搜索会枚举其他普通应用的窗口。预览会枚举窗口信息，只截取目标窗口一帧，在内存中显示，不保存图片。固定窗口的原始标题可能在改名后仍保留。共享屏幕时请留意顶栏和预览。</p>
