@@ -29,17 +29,30 @@ button {padding:0; background:none; border:0}
 [hidden],.dark .moon,:root:not(.dark) .sun {display:none!important}
 .line {width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round}
 .wallpaper {position:absolute; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none}
-header,.tabs,.tools,header button,.primary,footer,.hint,.build,.caption {display:flex; align-items:center}
+header,.tabs,.cluster,#new-group,.tools,header button,.primary,footer,.hint,.build,.caption {display:flex; align-items:center}
 header {background:var(--bar); border-bottom:1px solid var(--line); padding:5px 1.5vw; gap:14px; box-shadow:0 2px 12px #0a244916; position:relative; z-index:2}
 header img {width:30px; height:auto}
 header button {position:relative; gap:8px; font-size:14px; height:34px; border-radius:7px; padding:0 12px; font-weight:550; white-space:nowrap}
 header button:hover {background:var(--line)}
-.tabs {gap:4px; position:relative}
-.workspace {color:var(--group); background:var(--tint); border:1px solid color-mix(in srgb,var(--group) 30%,transparent); margin-right:4px}
-.workspace::before {content:""; width:7px; height:7px; background:currentColor; border-radius:50%}
-.workspace::after {content:""; width:5px; height:5px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-1px) rotate(45deg)}
+.tabs {gap:10px; position:relative; min-width:0}
+.cluster {gap:4px; background:color-mix(in srgb,var(--tint) 48%,transparent); border-radius:8px; min-width:0}
+.cluster:first-child {flex-shrink:0}
+#photo,#new-group {--group:#a8440a; --tint:#ea580c22}
+.dark #photo,.dark #new-group {--group:#ffb076; --tint:#fb923c29}
+.workspace {color:var(--group); background:var(--tint); border:1px solid color-mix(in srgb,var(--group) 30%,transparent); min-width:0}
+.workspace span {max-width:9em; overflow:hidden; text-overflow:ellipsis}
+.workspace::before {content:""; flex:none; width:7px; height:7px; background:currentColor; border-radius:50%}
+.workspace::after {content:""; flex:none; width:5px; height:5px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-1px) rotate(45deg)}
 .workspace[aria-expanded=false]::after {transform:rotate(-45deg)}
 .workspace[aria-expanded=false] ~ .switch {display:none}
+.workspace[aria-expanded=true] small {display:none}
+.workspace small {background:var(--tint); border-radius:9px; padding:0 5px}
+#add,#again {color:var(--muted); gap:4px; padding:0 8px}
+#new-group {gap:5px; min-width:0; font-size:14px; white-space:nowrap}
+#new-group input {background:var(--paper); color:var(--ink); width:7em; min-width:0; height:32px; border:1px solid var(--line); border-radius:7px; padding:0 8px; font-size:16px}
+#new-group button {padding:0 9px}
+#new-group [type=submit] {background:var(--tint); color:var(--group)}
+#new-group [type=button] {font-size:20px}
 .switch::before {content:""; width:17px; height:17px; border-radius:4px; box-shadow:0 0 0 .5px #0002,0 1px 2px #0002; background:linear-gradient(#ffdc55,#ffbd15 31%,transparent 32%),repeating-linear-gradient(#fff 0 3px,#e4e4ea 3px 4px)}
 .switch[aria-pressed=true] {background:var(--tab); box-shadow:0 1px 4px #00153315}
 .switch[aria-pressed=true]::after {content:""; position:absolute; inset:auto 9px 0; height:2px; background:var(--group); border-radius:2px}
@@ -54,12 +67,11 @@ h1 {font-weight:730; font-size:clamp(58px,7.4vw,113px); letter-spacing:-.028em; 
 .primary {background:var(--ink); color:var(--paper); width:fit-content; gap:10px; padding:15px 27px; border-radius:16px; font-size:18px; font-weight:620; box-shadow:0 6px 16px #081d4a1c; transition:transform .16s,box-shadow .16s}
 .primary:hover {transform:translateY(-2px); box-shadow:0 10px 24px #081d4a30}
 .primary .line {width:21px; height:21px}
-.build,.security {font-size:14px; color:var(--muted)}
-.build {flex-wrap:wrap; gap:0 12px; margin:17px 0 5px}
+.build {font-size:14px; color:var(--muted); flex-wrap:wrap; gap:0 12px; margin-top:15px}
 .build span {white-space:nowrap}
 .build span+span::before {content:"·"; margin-right:12px}
-.security a,footer a:hover,dialog a,#copy-sha {text-decoration:underline; text-underline-offset:4px}
-.security a {margin-left:12px; color:var(--ink)}
+footer a:hover,dialog a,#copy-sha {text-decoration:underline; text-underline-offset:4px}
+#install a {white-space:nowrap}
 .canvas {position:relative; width:100%; aspect-ratio:1.22; container-type:inline-size; isolation:isolate}
 .window {position:absolute; right:0; top:0; width:86%; height:82%; background:var(--paper); color:var(--ink); border-radius:3.2cqw; overflow:hidden; box-shadow:0 1px 2px #0002,0 12px 40px #13255026,inset 0 0 0 1px var(--line); transition:translate .38s cubic-bezier(.2,.8,.2,1),box-shadow .35s; cursor:pointer}
 .window:not(.front) {background:color-mix(in srgb,var(--paper) 90%,var(--sky))}
@@ -95,12 +107,15 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
 .sr {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
 @media(max-width:1050px) {
   main {width:92%; grid-template-columns:47% 51%; gap:2%}
-  .build,.security {font-size:12px}
+  .build {font-size:12px}
   .build {gap:0 6px}
   .build span+span::before {margin-right:6px}
   .primary {font-size:16px; padding:13px 22px}
 }
 @media(max-width:800px) {
+  header {display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:5px 10px}
+  .tabs {grid-row:2; grid-column:1/-1; width:fit-content; max-width:100%}
+  #add,#again {justify-self:start}
   .wallpaper {height:72%; mask-image:linear-gradient(black 40%,transparent)}
   main {display:flex; flex-direction:column-reverse; padding:70px 0 8px; gap:clamp(28px,5svh,52px); text-align:center}
   .canvas {max-width:min(480px,max(265px,48svh)); width:96%; text-align:left}
@@ -115,34 +130,33 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
   .hint span {margin-top:10px}
 }
 @media(max-width:560px) {
-  header {gap:3px; padding:5px 8px}
+  header {gap:4px 8px; padding:5px 8px}
   header img {width:26px}
   .tools button {padding:0 5px}
-  .tools span,.workspace {display:none}
-  .workspace[aria-expanded=false] ~ .switch {display:flex}
-  .security a {display:inline-block; white-space:nowrap}
-  :lang(en) .security a {display:block; margin:3px auto 0}
+  .tools span {display:none}
+  header:has(#new-group:not([hidden])) img {display:none}
+  #new-group {grid-column:1/3; font-size:12px}
   footer {max-width:94%; gap:14px; flex-wrap:wrap; justify-content:center}
   footer a {white-space:nowrap}
   :lang(en) footer {font-size:11px; gap:6px 14px}
-  .switch {font-size:13px; padding:0 8px; gap:5px}
-  .tabs {gap:0}
-  .hint {left:67%; transform:none}
-  .hint:lang(en) {left:55%; font-size:11px; max-width:54vw}
+  .switch,.workspace {font-size:13px; padding:0 7px; gap:5px}
+  .tabs {gap:6px}
+  .cluster {gap:2px}
+  .tabs:has(#photo:not([hidden])) .switch::before {display:none}
+  .hint {left:auto; right:14%; flex-direction:row-reverse}
+  .hint:lang(en) {left:auto; font-size:12px}
   .hint span {margin-top:8px}
-  .hint svg {flex-shrink:0}
+  .hint svg {flex-shrink:0; transform:scaleX(-1)}
   .lead {font-size:clamp(15px,4.4vw,18px)}
-  .build,.security {font-size:clamp(11px,3.05vw,13px)}
+  .build {font-size:clamp(11px,3.05vw,13px)}
   dialog {padding:22px}
   .window.front {box-shadow:0 12px 30px #0a1c503d,inset 0 0 0 1px var(--line)}
 }
-@media(max-width:360px) {
+@media(max-width:380px) {
   #verify {font-size:13px}
-  .switch {font-size:12px; padding:0 5px}
-  .hint {left:56%}
-  .hint:lang(en) {left:50%}
+  .switch,.workspace {font-size:12px; padding:0 5px}
+  .workspace::before {display:none}
   .build {gap:0 4px}
-  .security a {margin-left:4px}
   .build span+span::before {margin-right:4px}
 }
 @media(prefers-reduced-motion:reduce) {* {transition:none!important}}
@@ -179,14 +193,27 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
 <header id="demo">
   <img class="icon" width="30" alt="">
   <div class="tabs" role="group" aria-label="切换备忘录窗口">
-    <button class="workspace" aria-expanded="true" aria-controls="deck notes" data-en="Trip">旅行</button>
-    <button class="switch" id="deck" aria-pressed="true" data-en="Itinerary">行程安排</button>
-    <button class="switch" id="notes" aria-pressed="false" data-en="Shot list">拍摄清单</button>
+    <div class="cluster" id="trip">
+      <button class="workspace" aria-expanded="true" aria-controls="deck notes"><span data-en="Trip">旅行</span><small>2</small></button>
+      <button class="switch" id="deck" aria-pressed="true" data-en="Itinerary">行程安排</button>
+      <button class="switch" id="notes" aria-pressed="false" data-en="Shot list">拍摄清单</button>
+    </div>
+    <div class="cluster" id="photo" hidden>
+      <button class="workspace" aria-expanded="true" aria-controls="notes"><span></span><small>1</small></button>
+    </div>
     <div class="hint">
       <svg class="line" viewBox="0 0 40 40" aria-hidden="true"><path d="M36 33Q11 36 8 5m-6 9 6-10 10 7"/></svg>
-      <span data-en="Click “Shot list” to switch notes.">点「拍摄清单」试试</span>
+      <span data-en="Try “Shot list”">点「拍摄清单」试试</span>
     </div>
   </div>
+  <button id="add"><span aria-hidden="true">＋</span><span data-en="New group">新建分组</span></button>
+  <form id="new-group" hidden>
+    <span data-en="Shot list">拍摄清单</span> →
+    <input id="group-name" aria-label="分组名称" maxlength="24" autocomplete="off" required>
+    <button type="submit" data-en="Create">创建</button>
+    <button type="button" aria-label="取消">×</button>
+  </form>
+  <button id="again" hidden><span aria-hidden="true">↺</span><span data-en="Reset">重置</span></button>
   <div id="peek" hidden aria-hidden="true"></div>
   <div class="tools">
     <button id="language" lang="en" aria-label="切换语言">
@@ -213,7 +240,6 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
       <span>macOS 13+</span>
       <span>Apple Silicon &amp; Intel</span>
     </p>
-    <p class="security"><span id="signing" data-en="Self-signed locally, not notarized by Apple">本机自签，未经 Apple 公证</span><a href="#verify" data-en="SHA-256">校验 SHA-256</a></p>
   </div>
   <figure class="canvas" aria-hidden="true">
     <div class="window" data-window="notes">
@@ -271,6 +297,7 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
 <dialog id="install" aria-labelledby="install-title">
   <button type="button" class="close" aria-label="关闭" autofocus>×</button>
   <h2 id="install-title"><span data-en="Install &amp; permissions">安装与权限</span></h2>
+  <p><span id="signing" data-en="Self-signed locally, not notarized by Apple">本机自签，未经 Apple 公证</span> · <a href="#verify" data-en="SHA-256">校验 SHA-256</a></p>
   <h3 data-en="Drag DeskPrism into Applications">将 DeskPrism 拖入「应用程序」</h3>
   <p data-en="Quit any running copy first. Open the DMG and drag DeskPrism onto the Applications shortcut. Eject the disk image, then open DeskPrism from Applications.">升级前先退出旧版。打开 DMG，将图标拖到「应用程序」快捷方式上。推出磁盘映像，再从「应用程序」打开 DeskPrism。</p>
   <h3 data-en="Read any security alert carefully">留意首次打开时的安全提示</h3>
@@ -338,11 +365,24 @@ language.onclick = () => {
   language.querySelector('span').textContent = english ? '简体中文' : 'English';
   document.title = english ? 'DeskPrism — A window bar for Mac' : 'DeskPrism — Mac 窗口顶栏';
   for (const item of translations) item.textContent = english ? item.dataset.en : item.dataset.zh;
+  groupName.ariaLabel = english ? 'Group name' : '分组名称';
+  cancel.ariaLabel = english ? 'Cancel' : '取消';
+  groupName.setCustomValidity('');
+  if (groupName.value === (english ? '摄影' : 'Photo')) groupName.value = english ? 'Photo' : '摄影';
   updateThemeLabel();
 };
 
 const statusLine = document.querySelector('[role="status"]');
-const workspace = document.querySelector('.workspace');
+const trip = document.querySelector('#trip');
+const photo = document.querySelector('#photo');
+const tripLabel = trip.querySelector('.workspace');
+const photoLabel = photo.querySelector('.workspace');
+const notes = document.querySelector('#notes');
+const add = document.querySelector('#add');
+const form = document.querySelector('#new-group');
+const groupName = document.querySelector('#group-name');
+const cancel = form.querySelector('[type=button]');
+const again = document.querySelector('#again');
 const hint = document.querySelector('.hint');
 const peek = document.querySelector('#peek');
 const tabs = document.querySelectorAll('.switch');
@@ -353,15 +393,67 @@ function hidePreview() {
   peek.hidden = true;
   peek.replaceChildren();
 }
-workspace.onclick = () => {
-  workspace.setAttribute('aria-expanded', String(workspace.getAttribute('aria-expanded') !== 'true'));
+for (const workspace of [tripLabel, photoLabel]) {
+  workspace.onclick = () => {
+    hidePreview();
+    workspace.setAttribute('aria-expanded', String(workspace.getAttribute('aria-expanded') !== 'true'));
+    hint.hidden = true;
+  };
+}
+add.onclick = () => {
+  hidePreview();
   hint.hidden = true;
+  add.hidden = true;
+  form.hidden = false;
+  groupName.setCustomValidity('');
+  groupName.value = english ? 'Photo' : '摄影';
+  groupName.focus();
+  groupName.select();
+};
+cancel.onclick = () => {
+  form.hidden = true;
+  add.hidden = false;
+  add.focus();
+};
+form.onkeydown = event => {
+  if (event.key === 'Escape' && !event.isComposing) cancel.click();
+};
+groupName.oninput = () => groupName.setCustomValidity('');
+form.onsubmit = event => {
+  event.preventDefault();
+  const name = groupName.value.trim();
+  if (!name || name === '旅行' || name.toLowerCase() === 'trip') {
+    groupName.setCustomValidity(english ? 'Enter a unique group name.' : '请输入非空且不重复的分组名称');
+    groupName.reportValidity();
+    return;
+  }
+  form.hidden = true;
+  photo.hidden = again.hidden = false;
+  photoLabel.querySelector('span').textContent = name;
+  photoLabel.title = name;
+  tripLabel.setAttribute('aria-controls', 'deck');
+  tripLabel.querySelector('small').textContent = '1';
+  tripLabel.setAttribute('aria-expanded', 'true');
+  photo.append(notes);
+  notes.click();
+  photoLabel.focus();
+  statusLine.textContent = notes.textContent + ' → ' + name;
+};
+again.onclick = () => {
+  trip.append(notes);
+  tripLabel.setAttribute('aria-controls', 'deck notes');
+  tripLabel.querySelector('small').textContent = '2';
+  photo.hidden = again.hidden = true;
+  add.hidden = false;
+  document.querySelector('#deck').click();
+  hint.hidden = false;
+  add.focus();
 };
 for (const tab of tabs) {
   const panel = document.querySelector('[data-window="' + tab.id + '"]');
   tab.onclick = panel.onclick = () => {
     hidePreview();
-    workspace.setAttribute('aria-expanded', 'true');
+    tab.parentElement.querySelector('.workspace').setAttribute('aria-expanded', 'true');
     hint.hidden = true;
     for (const button of tabs) button.setAttribute('aria-pressed', String(button === tab));
     for (const item of windows) item.classList.toggle('front', item === panel);
