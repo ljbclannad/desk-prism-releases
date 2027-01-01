@@ -127,6 +127,8 @@ li+li {margin-top:22px}
 li::before {content:counter(step); position:absolute; left:0; top:0; font-size:15px; font-weight:650; line-height:30px; width:30px; text-align:center; color:var(--blue); background:var(--tint); border-radius:50%}
 .verify {margin-top:16px; padding:14px 18px; border-radius:12px; background:var(--surface); border:1px solid var(--line); font-size:14px}
 .verify code {display:block; margin-top:7px; overflow-wrap:anywhere; font:13px/1.65 ui-monospace,monospace; user-select:all}
+.verify p {margin-top:10px}
+#copy-sha {color:var(--blue); text-decoration:underline}
 .verify b {font-weight:600; display:block}
 .verify code+b {margin-top:12px}
 li p+p {margin-top:8px}
@@ -271,7 +273,7 @@ footer {padding:25px 0 40px; border-top:1px solid var(--line); font-size:14px; c
     </p>
   </div>
 
-  <p class="public-info" lang="zh-Hans"><a href="#privacy">公测许可与隐私</a> · <a href="#feedback">问题反馈</a> · <a href="#install">核对 SHA-256</a></p>
+  <p class="public-info" lang="zh-Hans"><a href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.0/DeskPrism-1.1.0.dmg.sha256" download="DeskPrism-1.1.0.dmg.sha256">下载 .sha256</a> · <a href="#verify">核对 SHA-256</a> · <a href="#privacy">公测许可与隐私</a> · <a href="#feedback">问题反馈</a></p>
 
   <figure id="demo">
     <figcaption class="hint">
@@ -408,10 +410,13 @@ footer {padding:25px 0 40px; border-top:1px solid var(--line); font-size:14px; c
       <li>
         <h3 data-en="Check the download">核对下载文件</h3>
         <p data-en="Another Mac can’t verify the developer from this local signature. In Terminal, run the command in the download folder. Proceed only if you trust the source and the SHA-256 matches a trusted copy.">其他 Mac 无法凭本机自签证书确认开发者身份。在下载目录用「终端」运行下方命令。仅当来源可信且 SHA-256 与可信副本一致时继续。</p>
-        <div class="verify">
+        <div class="verify" id="verify">
           <b data-en="DMG · 4,335,209 bytes">DMG · 4,335,209 字节</b>
+          <p>将安装包和校验文件放在下载目录，在终端执行以下命令。显示 <strong>OK</strong> 表示两份文件匹配，若报错或不匹配，请停止安装。</p>
+          <code>cd ~/Downloads &amp;&amp; shasum -a 256 -c DeskPrism-1.1.0.dmg.sha256</code>
+          <p>也可以在安装包所在目录运行以下命令，与下方哈希逐位核对。</p>
           <code>shasum -a 256 DeskPrism-1.1.0.dmg</code>
-          <b>SHA-256 · <a href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.0/DeskPrism-1.1.0.dmg.sha256">下载校验文件</a></b>
+          <b>SHA-256 · <a href="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.0/DeskPrism-1.1.0.dmg.sha256">下载校验文件</a> · <button id="copy-sha" type="button" aria-live="polite">复制哈希</button></b>
           <code id="sha">bcc8fc75c63dbb7a62146459bcd7d8c5606b15b731e038299486e39bc48306da</code>
         </div>
       </li>
@@ -443,7 +448,7 @@ footer {padding:25px 0 40px; border-top:1px solid var(--line); font-size:14px; c
     </details>
     <details>
       <summary>如何升级并保留工作区？</summary>
-      <p>先在「常规」导出配置并妥善保管。旧版没有更新源时，退出应用，手动安装新版，原配置会继续使用。升级后请重新检查权限。1.1.0 可从「软件更新」手动检查，也可自行开启每日检查。看到蓝点后可查看版本和日志，确认后才会下载安装。</p>
+      <p>先在「常规」导出配置并妥善保管。旧版没有更新源时，退出应用，手动安装新版，原配置会继续使用。升级后请重新检查权限。从 1.1.0 起，可从「软件更新」手动检查，也可自行开启每日检查。看到蓝点后可查看版本和日志，确认后才会下载安装。</p>
     </details>
     <details>
       <summary data-en="What if two windows have the same title?">窗口同名时怎么区分？</summary>
@@ -477,6 +482,17 @@ footer {padding:25px 0 40px; border-top:1px solid var(--line); font-size:14px; c
 </main>
 <footer><span>DeskPrism · 免费公测</span><a href="#top" data-en="Back to top ↑">返回顶部 ↑</a></footer>
 <script>
+const copyHash = document.getElementById('copy-sha');
+copyHash.onclick = async () => {
+  const digest = document.getElementById('sha');
+  try {
+    await navigator.clipboard.writeText(digest.textContent);
+    copyHash.textContent = '已复制';
+  } catch {
+    window.getSelection().selectAllChildren(digest);
+    copyHash.textContent = '已选中，请手动复制';
+  }
+};
 const root = document.documentElement;
 const theme = document.querySelector('#theme');
 const language = document.querySelector('#language');
