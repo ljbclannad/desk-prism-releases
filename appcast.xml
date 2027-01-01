@@ -5,17 +5,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>DeskPrism</title>
         <sparkle:bundleIdentifier>com.ljbclannad.deskprism</sparkle:bundleIdentifier>
         <item>
-            <title>1.1.1</title>
-            <pubDate>Fri, 01 Jan 2027 18:00:43 +0800</pubDate>
-            <sparkle:version>1.1.1</sparkle:version>
-            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+            <title>1.1.2</title>
+            <pubDate>Fri, 01 Jan 2027 21:19:33 +0800</pubDate>
+            <sparkle:version>1.1.2</sparkle:version>
+            <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<p>修复添加应用后窗口遮挡顶栏的问题。授予辅助功能权限后，同屏的当前窗口会在添加时自动让出顶栏空间，切换标签时保留原有布局。</p>
+            <description><![CDATA[<p>修复等待重开时切换应用后被抢回焦点、切换窗口后旧操作仍移动窗口的问题。添加和恢复窗口时会检查顶栏所在桌面，减少顶栏误隐藏和遮挡。</p><p>Fixes an issue where a window reopening in the background could steal focus after you switched apps. Switching windows now cancels pending moves. When adding or restoring a window, DeskPrism checks which Space the top bar is on to keep it visible and clear of the window.</p>
 ]]></description>
-            <enclosure url="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.1/DeskPrism-1.1.1.dmg" length="4343017" type="application/octet-stream" sparkle:edSignature="8y56ipxGBv+NKKQMQi2EnzQjxHQF2MaqKQbOyXXov/1lMtkCP6lYzo6VZOH/FkjMF2agszchps6nN22gOJwvCg=="></enclosure>
+            <enclosure url="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.2/DeskPrism-1.1.2.dmg" length="4359954" type="application/octet-stream" sparkle:edSignature="CMekVFz41bxiNeXfnun7u2jG887HKtcbArq6b8YYrFSuCOOSoSGD9UcaF/aiIWUUmrQHcnHUzvZviYErpvxXAg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 1TuaiLQRqaF91zZGWRHeF3CjyZSCeVz9EA9FhukCawQB5OUpqb8fdRPQYUgULmo5f03cR15lkRbx5tu/FtPZDA==
-length: 1386
+edSignature: HUGDiKPBo081uqDaq++9PlZh9qIao0BBhwoOEIrbJSEvdnxqVGbEZHZBgBoIeSG2w5MX/YwkmZSdsK1NjwHJBw==
+length: 1676
 -->
