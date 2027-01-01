@@ -78,6 +78,22 @@ header button:hover {background:var(--line)}
 .hint {position:absolute; top:calc(100% + 10px); left:calc(100% - 58px); color:var(--muted); font-size:14px; width:max-content; gap:8px; pointer-events:none}
 .hint svg {width:38px; height:38px}
 .hint span {margin-top:18px}
+#tour {position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); display:flex; align-items:center; border-radius:22px; background:color-mix(in srgb,var(--paper) 88%,transparent); box-shadow:0 2px 9px #1223440c,0 0 0 1px var(--line); padding:2px 4px; white-space:nowrap; font-size:13px; color:var(--muted)}
+#tour button {font:inherit; font-weight:550; color:var(--ink); height:32px; padding:0 9px; gap:5px; border-radius:16px}
+#tour button svg {width:15px; height:15px}
+#tour-title {padding:0 13px 0 9px; border-right:1px solid var(--line); min-width:10em; text-align:center}
+#tour-toggle[aria-pressed=true] .play,#tour-toggle[aria-pressed=false] .pause {display:none}
+#tour[data-mode=manual] {left:auto; right:1.5vw; transform:none}
+#demo:has(.dragging,#peek:not([hidden])) #tour[data-mode=manual] {visibility:hidden}
+#tour[data-mode=manual] :is(#tour-title,#tour-toggle),#tour[data-mode=done] #tour-toggle {display:none}
+#demo:not(:has(#tour[data-mode=manual])) :is(.hint,#drag-hint) {display:none}
+#demo.watching #peek {margin-top:48px}
+#demo.watching + #panel {position:absolute; z-index:3}
+.watching .spot,#panel .spot {outline:2px solid var(--accent); outline-offset:-2px; background-color:color-mix(in srgb,var(--accent) 12%,var(--paper))}
+#tour-pointer {position:absolute; top:0; left:0; z-index:4; pointer-events:none; color:#1668d6; transition:transform .55s cubic-bezier(.32,.02,.19,1)}
+#tour-pointer svg {width:26px; height:31px; filter:drop-shadow(0 2px 3px #00133542)}
+#tour-pointer.carrying {transition-duration:1.15s; color:var(--accent)}
+#tour-pointer.carrying::after {content:attr(data-tab); position:absolute; left:50%; top:82px; transform:translateX(-50%); background:var(--paper); color:var(--ink); font-size:13px; font-weight:550; white-space:nowrap; padding:6px 13px; border:1px solid var(--accent); border-radius:9px; box-shadow:0 6px 20px #12234422}
 main {width:min(88%,1340px); margin:auto; padding:90px 0 60px; display:grid; grid-template-columns:46% 50%; gap:4%; align-items:center}
 h1 {font-weight:730; font-size:clamp(58px,7.4vw,113px); letter-spacing:-.028em; line-height:1.03; margin-left:-.04em}
 .lead {font-weight:540; letter-spacing:-.028em; font-size:clamp(18px,1.7vw,27px); margin:20px 0 36px; text-wrap:balance}
@@ -156,6 +172,11 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
   .build span+span::before {margin-right:6px}
   .primary {font-size:16px; padding:13px 22px}
 }
+@media(min-width:801px) and (max-width:960px) {
+  .tools span {display:none}
+  .tools button {padding:0 5px}
+  .switch,.workspace {font-size:13px; padding:0 7px; gap:5px}
+}
 @media(max-width:800px) {
   header {flex-wrap:wrap; gap:0 6px; padding-top:4px}
   #rail {order:1; width:100%}
@@ -175,6 +196,10 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
   .hint span {margin-top:10px}
 }
 @media(max-width:560px) {
+  #tour {font-size:12px}
+  #tour-title {padding:0 7px}
+  #tour button {padding:0 6px; gap:3px}
+  #demo:has(#tour[data-mode=manual]) #drag-hint {width:60%}
   header {gap:0 3px; padding:4px 4px 0}
   header img,.tools span {display:none}
   .tools {gap:1px}
@@ -274,13 +299,26 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
       <svg class="line sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
     </button>
   </div>
-
+  <div id="tour" role="group" aria-label="自动演示">
+    <span id="tour-title"></span>
+    <button id="tour-toggle" aria-pressed="false">
+      <svg class="line" viewBox="0 0 20 20" aria-hidden="true"><path class="play" fill="currentColor" d="M5 3l11 7-11 7z"/><path class="pause" stroke-width="3" d="M6 4v12m8-12v12"/></svg>
+      <span></span>
+    </button>
+    <button id="replay">
+      <svg class="line" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8a7 7 0 1 1 1 6M3 3v5h5"/></svg>
+      <span></span>
+    </button>
+  </div>
 </header>
 <dialog id="panel" aria-labelledby="menu-title">
   <button class="close" aria-label="关闭">×</button>
   <h2 id="menu-title"></h2>
   <div id="options"></div>
 </dialog>
+<div id="tour-pointer" aria-hidden="true" hidden>
+  <svg viewBox="0 0 26 31"><path d="M2 2L24 17L14 18L10 29Z" fill="currentColor" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>
+</div>
 <main>
   <div>
     <h1>DeskPrism</h1>
@@ -453,6 +491,7 @@ language.onclick = () => {
     if (!item.matches('.switch')) item.textContent = english ? item.dataset.en : item.dataset.zh;
   }
   if (!trip.dataset.custom) trip.querySelector('span').textContent = tr('旅行', 'Trip');
+  labelTour();
   updateThemeLabel();
   refresh();
 };
@@ -477,6 +516,13 @@ const peek = document.querySelector('#peek');
 const statusLine = document.querySelector('[role="status"]');
 const menu = document.querySelector('#panel');
 const options = document.querySelector('#options');
+const tour = document.querySelector('#tour');
+const tourTitle = document.querySelector('#tour-title');
+const toggle = document.querySelector('#tour-toggle');
+const replay = document.querySelector('#replay');
+const pointer = document.querySelector('#tour-pointer');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const watching = () => demo.classList.contains('watching');
 const tabs = [...document.querySelectorAll('.switch')];
 const noteWindows = [deck, notes, document.querySelector('#gear')];
 const panels = new Map(tabs.map(tab => [tab, document.querySelector('[data-window="' + tab.id + '"]')]));
@@ -501,9 +547,11 @@ function overflow() {
   for (const button of rail.querySelectorAll(':scope > button')) button.hidden = !overflowing;
 }
 function reveal(item) {
+  if (watching()) return;
   item.scrollIntoView({block:'nearest', inline:'nearest'});
 }
 function refresh() {
+  if (tour.dataset.mode === 'manual') labelTour();
   for (const group of groupList()) {
     group.classList.toggle('current', group === current);
     const label = group.querySelector('.workspace');
@@ -553,7 +601,7 @@ function activate(tab, toggle = false) {
     refresh();
     reveal(tab);
   } else refresh();
-  statusLine.textContent = minimize ? tr('已收起', 'Minimized') + ' · ' + titleOf(tab) : titleOf(tab);
+  if (!watching()) statusLine.textContent = minimize ? tr('已收起', 'Minimized') + ' · ' + titleOf(tab) : titleOf(tab);
 }
 function place(tab, group, before = null) {
   group.insertBefore(tab, before);
@@ -562,19 +610,21 @@ function place(tab, group, before = null) {
   hint.hidden = dragHint.hidden = true;
   refresh();
   reveal(tab);
-  statusLine.textContent = tab.textContent + ' → ' + groupName(group);
+  if (!watching()) statusLine.textContent = tab.textContent + ' → ' + groupName(group);
 }
 function openMenu(anchor, title) {
   hidePreview();
   hint.hidden = dragHint.hidden = true;
   const left = anchor.getBoundingClientRect().left;
-  const top = demo.getBoundingClientRect().bottom + 6;
+  const top = watching() ? demo.offsetHeight + 56 : demo.getBoundingClientRect().bottom + 6;
   menu.style.top = top + 'px';
   menu.style.maxHeight = 'calc(100dvh - ' + (top + 10) + 'px)';
   options.replaceChildren();
   menu.querySelector('h2').textContent = title;
   menu.querySelector('.close').ariaLabel = tr('关闭', 'Close');
-  if (!menu.open) menu.showModal();
+  // 演示时展示真正的表单，但不占用焦点，也不遮挡访客要点的其他控件。
+  if (watching()) menu.open = true;
+  else if (!menu.open) menu.showModal();
   menu.style.left = Math.max(6, Math.min(left, innerWidth - menu.offsetWidth - 6)) + 'px';
   menu.scrollTop = 0;
 }
@@ -600,8 +650,10 @@ function nameEditor(value, label, submit) {
   };
   form.append(field);
   options.append(form);
-  field.focus();
-  field.select();
+  if (!watching()) {
+    field.focus();
+    field.select();
+  }
   return form;
 }
 function editGroup(anchor, group) {
@@ -635,14 +687,14 @@ function editGroup(anchor, group) {
       activate(tab);
     }
     dragHint.hidden = !strip.querySelector('.switch');
-    created.querySelector('.workspace').focus({preventScroll:true});
+    if (!watching()) created.querySelector('.workspace').focus({preventScroll:true});
   });
   const move = document.createElement('select');
   if (!group) {
     move.ariaLabel = tr('移入标签', 'Move tab');
     move.add(new Option(tr('创建空组', 'Empty group'), ''));
     for (const tab of members(strip)) move.add(new Option(tr('移入 · ', 'Move · ') + tab.textContent, tab.id));
-    if (strip.children.length === 1 && notes.isConnected) move.value = notes.id;
+    if (!watching() && strip.children.length === 1 && notes.isConnected) move.value = notes.id;
     form.append(move);
   }
   action(group ? tr('保存', 'Save') : tr('创建', 'Create'), null, form).type = 'submit';
@@ -749,7 +801,7 @@ search.onclick = () => {
   const results = document.createElement('div');
   results.setAttribute('role', 'listbox');
   options.append(field, results);
-  field.focus();
+  if (!watching()) field.focus();
   let selected = 0;
   field.oninput = () => {
     const words = field.value.toLowerCase().trim().split(/\s+/);
@@ -858,7 +910,7 @@ again.onclick = () => {
   hint.hidden = false;
   statusLine.textContent = '';
   refresh();
-  add.focus({preventScroll:true});
+  if (!watching()) add.focus({preventScroll:true});
 };
 strip.onclick = event => {
   const label = event.target.closest('.workspace');
@@ -877,6 +929,17 @@ strip.oncontextmenu = event => {
   if (button.matches('.workspace')) manageGroup(button, button.parentElement);
   else manageTab(button, button);
 };
+function preview(tab) {
+  const mini = panels.get(tab).cloneNode(true);
+  mini.hidden = false;
+  mini.querySelector('defs')?.remove();
+  peek.replaceChildren(mini);
+  peek.hidden = false;
+  const rect = tab.getBoundingClientRect();
+  const left = rect.left + (rect.width - peek.offsetWidth) / 2;
+  peek.style.left = Math.max(6, Math.min(left, innerWidth - peek.offsetWidth - 6)) + 'px';
+  peek.style.top = rect.bottom + scrollY + 12 + 'px';
+}
 for (const tab of tabs) {
   if (tab.hidden) {
     tab.remove();
@@ -888,20 +951,10 @@ for (const tab of tabs) {
   tab.onclick = () => activate(tab, true);
   panel.onclick = () => activate(tab);
   tab.onpointerenter = event => {
-    if (event.pointerType !== 'mouse' || event.buttons || drag || menu.open) return;
+    if (watching() || event.pointerType !== 'mouse' || event.buttons || drag || menu.open) return;
     if (lastDrag && event.clientX === lastDrag.x && event.clientY === lastDrag.y) return;
     hidePreview();
-    previewTimer = setTimeout(() => {
-      const mini = panel.cloneNode(true);
-      mini.hidden = false;
-      mini.querySelector('defs')?.remove();
-      peek.replaceChildren(mini);
-      peek.hidden = false;
-      const rect = tab.getBoundingClientRect();
-      const left = rect.left + (rect.width - peek.offsetWidth) / 2;
-      peek.style.left = Math.max(6, Math.min(left, innerWidth - peek.offsetWidth - 6)) + 'px';
-      peek.style.top = rect.bottom + scrollY + 12 + 'px';
-    }, 350);
+    previewTimer = setTimeout(() => preview(tab), 350);
   };
   tab.onpointerleave = tab.onpointercancel = hidePreview;
 }
@@ -1008,14 +1061,192 @@ new ResizeObserver(overflow).observe(rail);
 let pageWidth = innerWidth;
 window.addEventListener('resize', () => {
   hidePreview();
-  if (innerWidth !== pageWidth && menu.open) menu.close();
+  if (watching()) {
+    if (menu.open) {
+      menu.style.top = demo.offsetHeight + 56 + 'px';
+      menu.style.left = Math.min(menu.offsetLeft, innerWidth - menu.offsetWidth - 6) + 'px';
+    }
+    if (target) pointAt(target);
+  } else if (innerWidth !== pageWidth && menu.open) menu.close();
   pageWidth = innerWidth;
 });
 refresh();
 
+// 演示只驱动示例数据。时间轴在暂停时保留剩余时间，用户接手后不再排队。
+let stage = 0;
+let remaining = 850;
+let deadline;
+let timer;
+let visible = false;
+let target;
+let frozen = [];
+function labelTour() {
+  const mode = tour.dataset.mode;
+  const playing = mode === 'playing';
+  tour.ariaLabel = tr('自动演示', 'Guided tour');
+  toggle.setAttribute('aria-pressed', String(playing));
+  toggle.querySelector('span').textContent = playing ? tr('暂停', 'Pause') : tr('播放', 'Play');
+  const reset = mode === 'manual' && !again.hidden;
+  replay.querySelector('span').textContent = reset ? tr('重置并重播', 'Reset & replay') : tr('重播', 'Replay');
+  if (mode === 'ready') tourTitle.textContent = tr('功能演示', 'Guided tour');
+}
+function pointAt(element, title) {
+  target?.classList.remove('spot');
+  target = element;
+  if (title) tourTitle.textContent = title;
+  const rect = element.getBoundingClientRect();
+  const x = rect.left + rect.width * .65;
+  const y = rect.top + scrollY + rect.height * .66;
+  pointer.hidden = false;
+  pointer.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  element.classList.add('spot');
+}
+function clearStage() {
+  clearTimeout(timer);
+  timer = undefined;
+  for (const animation of frozen) animation.finish();
+  frozen = [];
+  hidePreview();
+  target?.classList.remove('spot');
+  target = null;
+  pointer.hidden = true;
+  pointer.classList.remove('carrying');
+  notes.classList.remove('dragging');
+  for (const group of groupList()) group.classList.remove('available', 'over');
+}
+const scenes = [
+  [700, () => pointAt(notes, tr('悬停预览', 'Hover to preview'))],
+  [1700, () => preview(notes)],
+  [1700, () => {
+    activate(notes);
+    pointAt(notes, tr('点击切换窗口', 'Click to switch'));
+  }],
+  [900, () => pointAt(add, tr('新建分组', 'Create a group'))],
+  [1450, () => {
+    editGroup(add);
+    pointAt(options.querySelector('input'));
+  }],
+  [950, () => pointAt(options.querySelector('[type=submit]'))],
+  [1100, () => {
+    options.querySelector('form').requestSubmit();
+    pointAt(current.querySelector('.workspace'));
+  }],
+  [850, () => pointAt(notes, tr('拖动标签到另一组', 'Drag to a group'))],
+  [1650, () => {
+    notes.classList.add('dragging');
+    trip.classList.add('available');
+    current.classList.add('available', 'over');
+    pointer.dataset.tab = notes.textContent;
+    pointer.classList.add('carrying');
+    pointAt(current.querySelector('.workspace'));
+  }],
+  [1400, () => {
+    clearStage();
+    place(notes, current);
+    pointAt(notes, tr('松手完成分组', 'Drop to move'));
+  }],
+  [850, () => pointAt(search, tr('搜索定位窗口', 'Find a window'))],
+  [1050, () => {
+    search.onclick();
+    const field = options.querySelector('input');
+    field.value = tr('行', 'Iti');
+    field.oninput();
+    pointAt(field);
+  }],
+  [1300, () => {
+    const field = options.querySelector('input');
+    field.value = deck.textContent;
+    field.oninput();
+    pointAt(options.querySelector('[role=option]'));
+  }],
+  [1500, () => {
+    options.querySelector('[role=option]').click();
+    pointAt(deck, tr('回到行程安排', 'Back to Itinerary'));
+  }]
+];
+function scheduleTour() {
+  const run = tour.dataset.mode === 'playing' && visible && !document.hidden;
+  if (!run && timer !== undefined) {
+    clearTimeout(timer);
+    timer = undefined;
+    remaining = Math.max(0, deadline - performance.now());
+    frozen = [...pointer.getAnimations(), ...canvas.getAnimations({subtree:true})];
+    for (const animation of frozen) animation.pause();
+  }
+  if (!run || timer !== undefined) return;
+  for (const animation of frozen) animation.play();
+  frozen = [];
+  deadline = performance.now() + remaining;
+  timer = setTimeout(() => {
+    timer = undefined;
+    if (stage === scenes.length) {
+      clearStage();
+      demo.classList.remove('watching');
+      tour.dataset.mode = 'done';
+      tourTitle.textContent = tr('轮到你了，拖动标签试试', 'Your turn. Drag a tab.');
+      labelTour();
+      return;
+    }
+    const [duration, show] = scenes[stage++];
+    remaining = duration;
+    show();
+    scheduleTour();
+  }, remaining);
+}
+function startTour(reset) {
+  clearStage();
+  if (menu.open) menu.close();
+  demo.classList.add('watching');
+  if (reset) again.onclick();
+  tour.dataset.mode = 'playing';
+  tourTitle.textContent = tr('功能演示', 'Guided tour');
+  stage = 0;
+  remaining = 850;
+  labelTour();
+  scheduleTour();
+}
+toggle.onclick = () => {
+  if (tour.dataset.mode === 'ready') return startTour(false);
+  tour.dataset.mode = tour.dataset.mode === 'playing' ? 'paused' : 'playing';
+  labelTour();
+  scheduleTour();
+};
+replay.onclick = () => startTour(true);
+function takeOver(event) {
+  if (tour.contains(event.target)) return;
+  if (event.type === 'pointermove' && (event.pointerType !== 'mouse' || !event.target.closest('#demo button,.canvas .window'))) return;
+  if (menu.open && !menu.matches(':modal')) {
+    const outside = !menu.contains(event.target) && (watching() || event.type === 'pointerdown' || event.type === 'focusin');
+    if (outside || event.key === 'Escape') menu.close();
+  }
+  if (tour.dataset.mode === 'manual') return;
+  clearStage();
+  demo.classList.remove('watching');
+  tour.dataset.mode = 'manual';
+  labelTour();
+  if (event.type === 'pointermove') event.target.closest('.switch')?.onpointerenter(event);
+}
+for (const event of ['pointerdown', 'pointermove', 'keydown', 'contextmenu', 'focusin', 'input']) {
+  document.addEventListener(event, takeOver, true);
+}
+strip.addEventListener('wheel', takeOver, {passive:true});
+document.addEventListener('visibilitychange', scheduleTour);
+new IntersectionObserver(([entry]) => {
+  visible = entry.intersectionRatio >= .75;
+  scheduleTour();
+}, {threshold:.75}).observe(demo);
+reduced.onchange = () => {
+  if (reduced.matches && tour.dataset.mode === 'playing') toggle.onclick();
+};
+if (reduced.matches || location.hash) {
+  tour.dataset.mode = 'ready';
+  labelTour();
+} else startTour(false);
+
 // 让应用内的隐私链接和旧校验链接直接打开相应说明。
 const dialogs = document.querySelectorAll('dialog:not(#panel)');
 function showSection() {
+  if (location.hash) takeOver({target:document.body});
   if (menu.open) menu.close();
   for (const dialog of dialogs) {
     if ('#' + dialog.id === location.hash) dialog.showModal();
