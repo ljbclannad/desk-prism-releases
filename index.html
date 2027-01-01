@@ -29,33 +29,50 @@ button {padding:0; background:none; border:0}
 [hidden],.dark .moon,:root:not(.dark) .sun {display:none!important}
 .line {width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round}
 .wallpaper {position:absolute; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none}
-header,.tabs,.cluster,#new-group,.tools,header button,.primary,footer,.hint,.build,.caption {display:flex; align-items:center}
-header {background:var(--bar); border-bottom:1px solid var(--line); padding:5px 1.5vw; gap:14px; box-shadow:0 2px 12px #0a244916; position:relative; z-index:2}
+header,.tabs,#rail,.cluster,.tools,header button,.primary,footer,.hint,.build,.caption {display:flex; align-items:center}
+header {--height:34px; background:var(--surface,var(--bar)); border-bottom:1px solid var(--line); padding:0 1.5vw; gap:8px; box-shadow:0 2px 12px #0a244916; position:relative; z-index:2}
 header img {width:30px; height:auto}
-header button {position:relative; gap:8px; font-size:14px; height:34px; border-radius:7px; padding:0 12px; font-weight:550; white-space:nowrap}
+header button {position:relative; gap:8px; font-size:14px; height:var(--height); border-radius:7px; padding:0 12px; font-weight:550; white-space:nowrap}
 header button:hover {background:var(--line)}
-.tabs {gap:10px; position:relative; min-width:0}
-.cluster {gap:4px; background:color-mix(in srgb,var(--tint) 48%,transparent); border-radius:8px; min-width:0}
-.cluster:first-child {flex-shrink:0}
-#photo,#new-group {--group:#a8440a; --tint:#ea580c22}
-.dark #photo,.dark #new-group {--group:#ffb076; --tint:#fb923c29}
+#groups,#again {font-size:20px; padding:0 7px}
+#rail {position:relative; min-width:0; width:max-content; max-width:100%}
+#previous,#next {font-size:23px; padding:0 5px; color:var(--accent)}
+.tabs {gap:10px; min-width:0; padding:5px; overflow:auto hidden; scrollbar-width:none; overscroll-behavior-x:contain}
+.tabs::-webkit-scrollbar {display:none}
+.cluster {flex:none; gap:4px; background:color-mix(in srgb,var(--tint) 48%,transparent); border-radius:8px}
+.cluster:nth-child(4n+2) {--group:#a8440a; --tint:#ea580c22}
+.cluster:nth-child(4n+3) {--group:#742ab0; --tint:#9333ea22}
+.cluster:nth-child(4n+4) {--group:#164cb4; --tint:#2563eb22}
+.dark .cluster:nth-child(4n+2) {--group:#ffb076; --tint:#fb923c29}
+.dark .cluster:nth-child(4n+3) {--group:#d7acff; --tint:#c084fc29}
+.dark .cluster:nth-child(4n+4) {--group:#92c4ff; --tint:#60a5fa29}
+.current .workspace {border-color:color-mix(in srgb,var(--group) 68%,transparent)}
 .workspace {color:var(--group); background:var(--tint); border:1px solid color-mix(in srgb,var(--group) 30%,transparent); min-width:0}
 .workspace span {max-width:9em; overflow:hidden; text-overflow:ellipsis}
 .workspace::before {content:""; flex:none; width:7px; height:7px; background:currentColor; border-radius:50%}
 .workspace::after {content:""; flex:none; width:5px; height:5px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-1px) rotate(45deg)}
 .workspace[aria-expanded=false]::after {transform:rotate(-45deg)}
 .workspace[aria-expanded=false] ~ .switch {display:none}
-.workspace[aria-expanded=true] small {display:none}
+.workspace[aria-expanded=true]:has(~ .switch) small {display:none}
 .workspace small {background:var(--tint); border-radius:9px; padding:0 5px}
-#add,#again {color:var(--muted); gap:4px; padding:0 8px}
-#new-group {gap:5px; min-width:0; font-size:14px; white-space:nowrap}
-#new-group input {background:var(--paper); color:var(--ink); width:7em; min-width:0; height:32px; border:1px solid var(--line); border-radius:7px; padding:0 8px; font-size:16px}
-#new-group button {padding:0 9px}
-#new-group [type=submit] {background:var(--tint); color:var(--group)}
-#new-group [type=button] {font-size:20px}
+#add {color:var(--muted); gap:4px; padding:0 6px}
+.switch,.canvas .caption {cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.switch {box-shadow:inset 3px 0 var(--mark,transparent)}
+.switch span {max-width:9em; overflow:hidden; text-overflow:ellipsis}
+#calendar::before {background:linear-gradient(#ed4d40 30%,white 30% 52%,#cdd3df 52% 58%,white 58% 74%,#cdd3df 74% 80%,white 80%)}
+#orca::before {background:radial-gradient(ellipse at 68% 30%,white 0 14%,transparent 16%),linear-gradient(135deg,#5188d1,#101d43 56%,#17469c)}
+#orca.working span::after {content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#168f5b; margin-left:6px; animation:status 1.6s ease-in-out infinite alternate}
+@keyframes status {to {opacity:.4}}
 .switch::before {content:""; width:17px; height:17px; border-radius:4px; box-shadow:0 0 0 .5px #0002,0 1px 2px #0002; background:linear-gradient(#ffdc55,#ffbd15 31%,transparent 32%),repeating-linear-gradient(#fff 0 3px,#e4e4ea 3px 4px)}
-.switch[aria-pressed=true] {background:var(--tab); box-shadow:0 1px 4px #00153315}
+.switch[aria-pressed=true] {background:var(--tab); box-shadow:inset 3px 0 var(--mark,transparent),0 1px 4px #00153315}
 .switch[aria-pressed=true]::after {content:""; position:absolute; inset:auto 9px 0; height:2px; background:var(--group); border-radius:2px}
+.switch.before {outline:0; border-radius:2px 7px 7px 2px; box-shadow:-3px 0 var(--group)}
+.switch.after {outline:0; border-radius:7px 2px 2px 7px; box-shadow:3px 0 var(--group)}
+.tabs .switch.dragging,.canvas .caption.dragging {cursor:grabbing; opacity:.45}
+.cluster.available {outline:2px dashed var(--group); outline-offset:1px}
+.cluster.over {outline-style:solid; background:var(--tint); box-shadow:0 0 0 5px var(--tint)}
+#drag-label {position:fixed; pointer-events:none; z-index:1; padding:7px 14px; border-radius:10px; background:var(--paper); color:var(--group); border:1px solid currentColor; box-shadow:0 5px 16px #09193129; font-size:14px; font-weight:600; white-space:nowrap; max-width:95vw; overflow:hidden; text-overflow:ellipsis}
+#drag-hint {position:absolute; top:calc(100% + 16px); width:100%; color:var(--muted); text-align:center; font-size:13px; pointer-events:none}
 .tools {margin-left:auto; gap:4px}
 .tools button {padding:0 8px}
 .hint {position:absolute; top:calc(100% + 10px); left:calc(100% - 58px); color:var(--muted); font-size:14px; width:max-content; gap:8px; pointer-events:none}
@@ -72,6 +89,7 @@ h1 {font-weight:730; font-size:clamp(58px,7.4vw,113px); letter-spacing:-.028em; 
 .build span+span::before {content:"·"; margin-right:12px}
 footer a:hover,dialog a,#copy-sha {text-decoration:underline; text-underline-offset:4px}
 #install a {white-space:nowrap}
+#minimized {position:absolute; top:45%; width:100%; text-align:center; color:var(--muted)}
 .canvas {position:relative; width:100%; aspect-ratio:1.22; container-type:inline-size; isolation:isolate}
 .window {position:absolute; right:0; top:0; width:86%; height:82%; background:var(--paper); color:var(--ink); border-radius:3.2cqw; overflow:hidden; box-shadow:0 1px 2px #0002,0 12px 40px #13255026,inset 0 0 0 1px var(--line); transition:translate .38s cubic-bezier(.2,.8,.2,1),box-shadow .35s; cursor:pointer}
 .window:not(.front) {background:color-mix(in srgb,var(--paper) 90%,var(--sky))}
@@ -92,6 +110,32 @@ footer a:hover,dialog a,#copy-sha {text-decoration:underline; text-underline-off
 .list p:first-of-type::before {content:"✓"; font-size:2.4cqw; background:#ffb805; border-color:#ffb805; color:white; text-align:center; line-height:3cqw}
 #peek {position:absolute; width:218px; aspect-ratio:1.28; container-type:inline-size; pointer-events:none; box-shadow:0 8px 32px #0a1c5044,0 0 0 4px var(--bar); border-radius:10px}
 #peek .window {width:100%; height:100%; translate:none; opacity:1; border-radius:10px; box-shadow:none}
+.agenda p {border-left:.7cqw solid #57b6fd; padding:1.4cqw 2cqw; background:#54bcfa1c; margin:1.4cqw 0; border-radius:1cqw}
+.agenda p:nth-of-type(2) {border-color:#f5a752; background:#ffce681e}
+.agenda p:last-child {border-color:#af84ef; background:#b276f819}
+.conversation p:first-of-type {background:var(--line); padding:2cqw; margin:4cqw 0 4cqw auto; width:80%; border-radius:2cqw}
+.conversation p:last-child {color:var(--muted)}
+#panel {position:fixed; inset:auto; margin:0; padding:15px; width:min(315px,96vw); border-radius:16px; font-size:14px; line-height:1.4; box-shadow:0 10px 36px #00143538,0 1px 2px #00143515}
+#panel::backdrop {background:transparent; backdrop-filter:none}
+#panel h2 {font-size:15px; margin:2px 27px 12px 4px}
+#panel .close {top:10px; right:10px; width:29px; height:29px}
+#options,#options form {display:grid; gap:4px; min-width:0}
+#options button,#options input:not([type=checkbox]),#options select {border:0; background:none; font:inherit; min-height:36px; text-align:left; padding:7px 9px; border-radius:8px; color:inherit; min-width:0; width:100%}
+#options button:hover,#options button:focus-visible,#options [aria-selected=true] {background:var(--line)}
+#options button:disabled {opacity:.45; cursor:default}
+#options input:not([type=checkbox]),#options select {border:1px solid var(--line); font-size:16px; margin:4px 0; background:var(--paper)}
+#options input[type=range] {border:0; margin:0; padding:0}
+#options [type=submit] {text-align:center; font-weight:600; color:var(--paper); background:var(--ink)}
+#options [type=submit]:hover {background:var(--accent)}
+#options label,#options .row {display:flex; gap:6px; align-items:center; min-width:0}
+#options label {margin:4px 0}
+#options .row button+button {width:35px; text-align:center; padding:0; font-size:18px; flex:none}
+#options .swatches {display:flex; justify-content:space-between; margin:6px 0}
+#options .swatches button {width:28px; min-height:28px; border:2px solid var(--paper); border-radius:50%; outline:1px solid var(--line); font-size:16px; line-height:1; text-align:center; padding:0}
+#options .swatches button:is(:hover,:focus-visible,[aria-pressed=true]) {outline:2px solid var(--ink)}
+#options .muted {color:var(--muted); font-size:13px; padding:6px}
+#options .danger {color:#b22332}
+.dark #options .danger {color:#ff9094}
 footer {margin:0 auto; padding:20px 0 30px; gap:32px; font-size:14px; color:var(--muted)}
 dialog {background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:22px; box-shadow:0 24px 88px #08142d52; width:min(590px,92%); max-height:85svh; padding:30px; line-height:1.7; font-size:15px; overflow-wrap:anywhere}
 dialog::backdrop {background:#0a133d66; backdrop-filter:blur(8px)}
@@ -113,9 +157,10 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
   .primary {font-size:16px; padding:13px 22px}
 }
 @media(max-width:800px) {
-  header {display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:5px 10px}
-  .tabs {grid-row:2; grid-column:1/-1; width:fit-content; max-width:100%}
-  #add,#again {justify-self:start}
+  header {flex-wrap:wrap; gap:0 6px; padding-top:4px}
+  #rail {order:1; width:100%}
+  #drag-hint {width:min(100%,350px)}
+  #add {margin-right:auto}
   .wallpaper {height:72%; mask-image:linear-gradient(black 40%,transparent)}
   main {display:flex; flex-direction:column-reverse; padding:70px 0 8px; gap:clamp(28px,5svh,52px); text-align:center}
   .canvas {max-width:min(480px,max(265px,48svh)); width:96%; text-align:left}
@@ -124,27 +169,28 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
   .primary {margin:auto}
   .build {justify-content:center; margin-top:14px}
   footer {font-size:13px; gap:24px; padding:22px 0}
-  .hint {left:82%; transform:none; top:calc(100% + 8px); font-size:13px}
+  .hint {left:232px; transform:none; top:calc(100% + 8px); font-size:13px}
   .hint svg {width:26px; height:26px}
-  .hint:lang(en) {left:72%}
+  .hint:lang(en) {left:214px}
   .hint span {margin-top:10px}
 }
 @media(max-width:560px) {
-  header {gap:4px 8px; padding:5px 8px}
-  header img {width:26px}
-  .tools button {padding:0 5px}
-  .tools span {display:none}
-  header:has(#new-group:not([hidden])) img {display:none}
-  #new-group {grid-column:1/3; font-size:12px}
+  header {gap:0 3px; padding:4px 4px 0}
+  header img,.tools span {display:none}
+  .tools {gap:1px}
+  #groups,.tools button,#again {padding:0; width:30px; justify-content:center}
+  #add {padding:0 3px; font-size:13px; gap:1px}
+  #rail {justify-content:start}
   footer {max-width:94%; gap:14px; flex-wrap:wrap; justify-content:center}
   footer a {white-space:nowrap}
   :lang(en) footer {font-size:11px; gap:6px 14px}
   .switch,.workspace {font-size:13px; padding:0 7px; gap:5px}
   .tabs {gap:6px}
   .cluster {gap:2px}
-  .tabs:has(#photo:not([hidden])) .switch::before {display:none}
-  .hint {left:auto; right:14%; flex-direction:row-reverse}
-  .hint:lang(en) {left:auto; font-size:12px}
+  .tabs:has(.cluster+.cluster) .switch::before {display:none}
+  .workspace span,.switch span {max-width:5em}
+  .hint {left:33px; right:auto; flex-direction:row-reverse}
+  .hint:lang(en) {left:52px; font-size:12px}
   .hint span {margin-top:8px}
   .hint svg {flex-shrink:0; transform:scaleX(-1)}
   .lead {font-size:clamp(15px,4.4vw,18px)}
@@ -156,10 +202,12 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
   #verify {font-size:13px}
   .switch,.workspace {font-size:12px; padding:0 5px}
   .workspace::before {display:none}
+  #add:lang(en) {font-size:12px}
+  .hint {left:18px}
   .build {gap:0 4px}
   .build span+span::before {margin-right:4px}
 }
-@media(prefers-reduced-motion:reduce) {* {transition:none!important}}
+@media(prefers-reduced-motion:reduce) {* {transition:none!important; animation:none!important}}
 </style>
 </head>
 <body id="top">
@@ -192,30 +240,31 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
 </svg>
 <header id="demo">
   <img class="icon" width="30" alt="">
-  <div class="tabs" role="group" aria-label="切换备忘录窗口">
-    <div class="cluster" id="trip">
-      <button class="workspace" aria-expanded="true" aria-controls="deck notes"><span data-en="Trip">旅行</span><small>2</small></button>
-      <button class="switch" id="deck" aria-pressed="true" data-en="Itinerary">行程安排</button>
-      <button class="switch" id="notes" aria-pressed="false" data-en="Shot list">拍摄清单</button>
+  <button id="groups" aria-label="工作区与标签" title="工作区与标签">☰</button>
+  <div id="rail">
+    <button id="previous" hidden aria-label="向左滚动">‹</button>
+    <div class="tabs" role="group" aria-label="示例窗口">
+      <div class="cluster current" id="trip">
+        <button class="workspace" aria-expanded="true" aria-controls="deck notes"><span>旅行</span><small>2</small></button>
+        <button class="switch" id="deck" aria-pressed="true" data-en="Itinerary">行程安排</button>
+        <button class="switch" id="notes" aria-pressed="false" data-en="Shot list">拍摄清单</button>
+      </div>
     </div>
-    <div class="cluster" id="photo" hidden>
-      <button class="workspace" aria-expanded="true" aria-controls="notes"><span></span><small>1</small></button>
-    </div>
+    <button id="next" hidden aria-label="向右滚动">›</button>
     <div class="hint">
       <svg class="line" viewBox="0 0 40 40" aria-hidden="true"><path d="M36 33Q11 36 8 5m-6 9 6-10 10 7"/></svg>
       <span data-en="Try “Shot list”">点「拍摄清单」试试</span>
     </div>
+    <span id="drag-hint" data-en="Drag tabs between groups" hidden>把标签拖到另一组试试</span>
   </div>
   <button id="add"><span aria-hidden="true">＋</span><span data-en="New group">新建分组</span></button>
-  <form id="new-group" hidden>
-    <span data-en="Shot list">拍摄清单</span> →
-    <input id="group-name" aria-label="分组名称" maxlength="24" autocomplete="off" required>
-    <button type="submit" data-en="Create">创建</button>
-    <button type="button" aria-label="取消">×</button>
-  </form>
-  <button id="again" hidden><span aria-hidden="true">↺</span><span data-en="Reset">重置</span></button>
+  <span id="drag-label" aria-hidden="true" hidden></span>
   <div id="peek" hidden aria-hidden="true"></div>
   <div class="tools">
+    <button id="insert" aria-label="添加应用或窗口"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M3 8h18m-9 3v6m-3-3h6"/></svg></button>
+    <button id="search" aria-label="搜索窗口"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+    <button id="settings" aria-label="顶栏外观"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button>
+    <button id="again" aria-label="重置演示" hidden>↺</button>
     <button id="language" lang="en" aria-label="切换语言">
       <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
       <span>English</span>
@@ -227,6 +276,11 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
   </div>
 
 </header>
+<dialog id="panel" aria-labelledby="menu-title">
+  <button class="close" aria-label="关闭">×</button>
+  <h2 id="menu-title"></h2>
+  <div id="options"></div>
+</dialog>
 <main>
   <div>
     <h1>DeskPrism</h1>
@@ -277,6 +331,36 @@ dialog > code {display:block; user-select:all; white-space:pre-wrap; background:
         <p><time>15:30</time><span data-en="Hike to the ridge">登上山脊</span></p>
       </div>
     </div>
+    <div class="window" data-window="calendar" hidden>
+      <div class="caption"><span data-en="Calendar — Weekend">日历 · 周末安排</span></div>
+      <div class="note agenda">
+        <b data-en="Saturday, May 16">5 月 16 日　周六</b>
+        <p><time>06:00</time><span data-en="Meet at the trailhead">登山口集合</span></p>
+        <p><time>12:30</time><span data-en="Lakeside picnic">湖边野餐</span></p>
+        <p><time>17:00</time><span data-en="Train home">返程列车</span></p>
+      </div>
+    </div>
+    <div class="window" data-window="orca" hidden>
+      <div class="caption"><span data-en="Orca — Travel plan">Orca · 旅行攻略</span></div>
+      <div class="note conversation">
+        <b data-en="Travel plan">旅行攻略</b>
+        <p data-en="Plan a day hike for the weekend">规划一条周末徒步路线</p>
+        <p data-en="Drafting an itinerary…">正在整理沿途的观景点…</p>
+      </div>
+    </div>
+    <div class="window" data-window="gear" hidden>
+      <div class="caption"><span data-en="Notes — Packing list">备忘录 · 装备清单</span></div>
+      <div class="note list">
+        <b data-en="Packing list">装备清单</b>
+        <p data-en="Trail map and compass">路线图和指南针</p>
+        <p data-en="Water and snacks">饮用水和干粮</p>
+        <p data-en="Camera and tripod">相机和三脚架</p>
+      </div>
+    </div>
+    <p id="minimized" hidden data-en="Search to restore a window">搜索窗口即可还原</p>
+    <button id="calendar" class="switch" data-en="Calendar" hidden>日历</button>
+    <button id="orca" class="switch" data-en="Orca" hidden>Orca</button>
+    <button id="gear" class="switch" data-en="Packing list" hidden>装备清单</button>
   </figure>
   <span class="sr" role="status"></span>
 </main>
@@ -353,6 +437,7 @@ root.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches
 updateThemeLabel();
 theme.onclick = () => {
   root.classList.toggle('dark');
+  refresh();
   updateThemeLabel();
 };
 language.onclick = () => {
@@ -364,106 +449,451 @@ language.onclick = () => {
   language.lang = english ? 'zh-Hans' : 'en';
   language.querySelector('span').textContent = english ? '简体中文' : 'English';
   document.title = english ? 'DeskPrism — A window bar for Mac' : 'DeskPrism — Mac 窗口顶栏';
-  for (const item of translations) item.textContent = english ? item.dataset.en : item.dataset.zh;
-  groupName.ariaLabel = english ? 'Group name' : '分组名称';
-  cancel.ariaLabel = english ? 'Cancel' : '取消';
-  groupName.setCustomValidity('');
-  if (groupName.value === (english ? '摄影' : 'Photo')) groupName.value = english ? 'Photo' : '摄影';
+  for (const item of translations) {
+    if (!item.matches('.switch')) item.textContent = english ? item.dataset.en : item.dataset.zh;
+  }
+  if (!trip.dataset.custom) trip.querySelector('span').textContent = tr('旅行', 'Trip');
   updateThemeLabel();
+  refresh();
 };
 
-const statusLine = document.querySelector('[role="status"]');
+const tr = (zh, en) => english ? en : zh;
+const demo = document.querySelector('#demo');
+const rail = document.querySelector('#rail');
+const strip = document.querySelector('.tabs');
 const trip = document.querySelector('#trip');
-const photo = document.querySelector('#photo');
-const tripLabel = trip.querySelector('.workspace');
-const photoLabel = photo.querySelector('.workspace');
+const deck = document.querySelector('#deck');
 const notes = document.querySelector('#notes');
 const add = document.querySelector('#add');
-const form = document.querySelector('#new-group');
-const groupName = document.querySelector('#group-name');
-const cancel = form.querySelector('[type=button]');
+const groups = document.querySelector('#groups');
 const again = document.querySelector('#again');
+const insert = document.querySelector('#insert');
+const search = document.querySelector('#search');
+const settings = document.querySelector('#settings');
 const hint = document.querySelector('.hint');
+const dragHint = document.querySelector('#drag-hint');
+const ghost = document.querySelector('#drag-label');
 const peek = document.querySelector('#peek');
-const tabs = document.querySelectorAll('.switch');
-const windows = document.querySelectorAll('.window');
+const statusLine = document.querySelector('[role="status"]');
+const menu = document.querySelector('#panel');
+const options = document.querySelector('#options');
+const tabs = [...document.querySelectorAll('.switch')];
+const noteWindows = [deck, notes, document.querySelector('#gear')];
+const panels = new Map(tabs.map(tab => [tab, document.querySelector('[data-window="' + tab.id + '"]')]));
+const groupName = group => group.querySelector('.workspace span').textContent;
+const members = group => [...group.querySelectorAll('.switch')];
+const defaultName = tab => english ? tab.dataset.en : tab.dataset.zh;
+const titleOf = tab => panels.get(tab).querySelector('.caption').textContent;
+const groupList = () => [...strip.children];
+let current = trip;
+let stack = [deck, notes];
 let previewTimer;
+let drag;
+let lastDrag;
+
 function hidePreview() {
   clearTimeout(previewTimer);
   peek.hidden = true;
   peek.replaceChildren();
 }
-for (const workspace of [tripLabel, photoLabel]) {
-  workspace.onclick = () => {
-    hidePreview();
-    workspace.setAttribute('aria-expanded', String(workspace.getAttribute('aria-expanded') !== 'true'));
-    hint.hidden = true;
-  };
+function overflow() {
+  const overflowing = strip.scrollWidth > rail.clientWidth + 1;
+  for (const button of rail.querySelectorAll(':scope > button')) button.hidden = !overflowing;
 }
-add.onclick = () => {
+function reveal(item) {
+  item.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+function refresh() {
+  for (const group of groupList()) {
+    group.classList.toggle('current', group === current);
+    const label = group.querySelector('.workspace');
+    const children = members(group);
+    label.querySelector('small').textContent = children.length;
+    if (children.length) label.setAttribute('aria-controls', children.map(tab => tab.id).join(' '));
+    else label.removeAttribute('aria-controls');
+    label.title = groupName(group);
+  }
+  for (const tab of tabs) {
+    const name = tab.dataset.alias || defaultName(tab);
+    const duplicate = noteWindows.includes(tab) && tab.isConnected &&
+      noteWindows.some(item => item !== tab && item.isConnected && (item.dataset.alias || defaultName(item)) === name);
+    tab.querySelector('span').textContent = duplicate ? (noteWindows.indexOf(tab) + 1) + ' · ' + name : name;
+    tab.setAttribute('aria-pressed', String(stack[0] === tab));
+    const panel = panels.get(tab);
+    panel.hidden = !stack.slice(0, 2).includes(tab);
+    panel.classList.toggle('front', stack[0] === tab);
+  }
+  document.querySelector('#minimized').hidden = stack.length > 0;
+  groups.style.color = getComputedStyle(current).getPropertyValue('--group');
+  for (const [button, text] of [
+    [groups, tr('工作区与标签', 'Workspaces and tabs') + ' · ' + groupName(current)],
+    [insert, tr('添加应用或窗口', 'Add app or window')], [search, tr('搜索窗口', 'Search windows')],
+    [settings, tr('顶栏外观', 'Bar appearance')], [again, tr('重置演示', 'Reset demo')],
+    [rail.firstElementChild, tr('向左滚动', 'Scroll left')], [strip.nextElementSibling, tr('向右滚动', 'Scroll right')]
+  ]) button.ariaLabel = button.title = text;
+  overflow();
+}
+function selectGroup(group) {
+  current = group;
+  group.querySelector('.workspace').setAttribute('aria-expanded', 'true');
+  hint.hidden = true;
+  again.hidden = false;
+  refresh();
+  reveal(group.querySelector('.workspace'));
+}
+function activate(tab, toggle = false) {
   hidePreview();
   hint.hidden = true;
-  add.hidden = true;
-  form.hidden = false;
-  groupName.setCustomValidity('');
-  groupName.value = english ? 'Photo' : '摄影';
-  groupName.focus();
-  groupName.select();
-};
-cancel.onclick = () => {
-  form.hidden = true;
-  add.hidden = false;
-  add.focus();
-};
-form.onkeydown = event => {
-  if (event.key === 'Escape' && !event.isComposing) cancel.click();
-};
-groupName.oninput = () => groupName.setCustomValidity('');
-form.onsubmit = event => {
-  event.preventDefault();
-  const name = groupName.value.trim();
-  if (!name || name === '旅行' || name.toLowerCase() === 'trip') {
-    groupName.setCustomValidity(english ? 'Enter a unique group name.' : '请输入非空且不重复的分组名称');
-    groupName.reportValidity();
-    return;
+  const minimize = toggle && stack[0] === tab;
+  stack = stack.filter(item => item !== tab);
+  if (!minimize) stack.unshift(tab);
+  again.hidden = false;
+  if (tab.isConnected && !minimize) {
+    tab.parentElement.querySelector('.workspace').setAttribute('aria-expanded', 'true');
+    refresh();
+    reveal(tab);
+  } else refresh();
+  statusLine.textContent = minimize ? tr('已收起', 'Minimized') + ' · ' + titleOf(tab) : titleOf(tab);
+}
+function place(tab, group, before = null) {
+  group.insertBefore(tab, before);
+  group.querySelector('.workspace').setAttribute('aria-expanded', 'true');
+  again.hidden = false;
+  hint.hidden = dragHint.hidden = true;
+  refresh();
+  reveal(tab);
+  statusLine.textContent = tab.textContent + ' → ' + groupName(group);
+}
+function openMenu(anchor, title) {
+  hidePreview();
+  hint.hidden = dragHint.hidden = true;
+  const left = anchor.getBoundingClientRect().left;
+  const top = demo.getBoundingClientRect().bottom + 6;
+  menu.style.top = top + 'px';
+  menu.style.maxHeight = 'calc(100dvh - ' + (top + 10) + 'px)';
+  options.replaceChildren();
+  menu.querySelector('h2').textContent = title;
+  menu.querySelector('.close').ariaLabel = tr('关闭', 'Close');
+  if (!menu.open) menu.showModal();
+  menu.style.left = Math.max(6, Math.min(left, innerWidth - menu.offsetWidth - 6)) + 'px';
+  menu.scrollTop = 0;
+}
+function action(title, handler, parent = options) {
+  const button = document.createElement('button');
+  button.textContent = title;
+  button.onclick = handler;
+  parent.append(button);
+  return button;
+}
+function nameEditor(value, label, submit) {
+  const form = document.createElement('form');
+  const field = document.createElement('input');
+  field.value = value;
+  field.maxLength = 24;
+  field.ariaLabel = label;
+  field.placeholder = label;
+  field.autocomplete = 'off';
+  field.oninput = () => field.setCustomValidity('');
+  form.onsubmit = event => {
+    event.preventDefault();
+    submit(field.value.trim(), field);
+  };
+  form.append(field);
+  options.append(form);
+  field.focus();
+  field.select();
+  return form;
+}
+function editGroup(anchor, group) {
+  openMenu(anchor, group ? tr('重命名工作区', 'Rename workspace') : tr('新建分组', 'New group'));
+  const existing = groupList().filter(item => item !== group).map(item => groupName(item).toLowerCase());
+  const suggested = tr('摄影', 'Photo');
+  const value = group ? groupName(group) : existing.includes(suggested.toLowerCase()) ? '' : suggested;
+  const form = nameEditor(value, tr('分组名称', 'Group name'), (name, field) => {
+    if (!name || existing.includes(name.toLowerCase())) {
+      field.setCustomValidity(tr('请输入非空且不重复的分组名称', 'Enter a unique group name.'));
+      field.reportValidity();
+      return;
+    }
+    menu.close();
+    if (group) {
+      group.dataset.custom = 'true';
+      group.querySelector('span').textContent = name;
+      again.hidden = false;
+      refresh();
+      return;
+    }
+    const created = document.createElement('div');
+    created.className = 'cluster';
+    created.append(trip.querySelector('.workspace').cloneNode(true));
+    created.querySelector('span').textContent = name;
+    strip.append(created);
+    selectGroup(created);
+    if (move.value) {
+      const tab = document.getElementById(move.value);
+      place(tab, created);
+      activate(tab);
+    }
+    dragHint.hidden = !strip.querySelector('.switch');
+    created.querySelector('.workspace').focus({preventScroll:true});
+  });
+  const move = document.createElement('select');
+  if (!group) {
+    move.ariaLabel = tr('移入标签', 'Move tab');
+    move.add(new Option(tr('创建空组', 'Empty group'), ''));
+    for (const tab of members(strip)) move.add(new Option(tr('移入 · ', 'Move · ') + tab.textContent, tab.id));
+    if (strip.children.length === 1 && notes.isConnected) move.value = notes.id;
+    form.append(move);
   }
-  form.hidden = true;
-  photo.hidden = again.hidden = false;
-  photoLabel.querySelector('span').textContent = name;
-  photoLabel.title = name;
-  tripLabel.setAttribute('aria-controls', 'deck');
-  tripLabel.querySelector('small').textContent = '1';
-  tripLabel.setAttribute('aria-expanded', 'true');
-  photo.append(notes);
-  notes.click();
-  photoLabel.focus();
-  statusLine.textContent = notes.textContent + ' → ' + name;
+  action(group ? tr('保存', 'Save') : tr('创建', 'Create'), null, form).type = 'submit';
+}
+add.onclick = () => editGroup(add);
+groups.onclick = () => {
+  openMenu(groups, tr('工作区与标签', 'Workspaces and tabs'));
+  for (const group of groupList()) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    options.append(row);
+    action((group === current ? '✓ ' : '') + groupName(group), () => {
+      menu.close();
+      selectGroup(group);
+    }, row).style.color = getComputedStyle(group).getPropertyValue('--group');
+    action('⋯', () => manageGroup(groups, group), row).ariaLabel = tr('管理 ', 'Manage ') + groupName(group);
+    for (const tab of members(group)) {
+      action('　' + tab.textContent + '　›', () => manageTab(groups, tab));
+    }
+  }
+  action(tr('＋ 新建分组', '＋ New group'), () => editGroup(groups));
+};
+function manageGroup(anchor, group) {
+  openMenu(anchor, groupName(group));
+  action(tr('设为当前工作区', 'Set as current'), () => {
+    menu.close();
+    selectGroup(group);
+  });
+  action(tr('重命名工作区', 'Rename workspace'), () => editGroup(anchor, group));
+  action(tr('新建分组', 'New group'), () => editGroup(anchor));
+  if (strip.children.length > 1 && !members(group).length) {
+    action(tr('删除空组', 'Delete empty group'), () => {
+      menu.close();
+      group.remove();
+      if (current === group) selectGroup(strip.firstElementChild);
+      else refresh();
+    }).className = 'danger';
+  }
+}
+function manageTab(anchor, tab) {
+  openMenu(anchor, tab.textContent);
+  const form = nameEditor(tab.dataset.alias || defaultName(tab), tr('标签名称', 'Tab name'), name => {
+    tab.dataset.alias = name;
+    again.hidden = false;
+    menu.close();
+    refresh();
+  });
+  action(tr('保存名称', 'Save name'), null, form).type = 'submit';
+  const palette = document.createElement('div');
+  palette.className = 'swatches';
+  options.append(palette);
+  for (const [color, label] of [
+    ['#ef4444',tr('红色','Red')], ['#f97316',tr('橙色','Orange')], ['#eab308',tr('黄色','Yellow')],
+    ['#22b663',tr('绿色','Green')], ['#3b82f6',tr('蓝色','Blue')], ['#a855f7',tr('紫色','Purple')],
+    ['#ec4899',tr('粉色','Pink')], ['',tr('清除标记','Clear color')]
+  ]) {
+    const dot = action(color ? '' : '×', () => {
+      tab.style.setProperty('--mark', color);
+      again.hidden = false;
+      menu.close();
+    }, palette);
+    dot.style.background = color;
+    dot.ariaLabel = dot.title = label;
+    dot.setAttribute('aria-pressed', String(tab.style.getPropertyValue('--mark') === color));
+  }
+  if (tab.dataset.alias) action(tr('恢复默认名称', 'Restore default name'), () => {
+    delete tab.dataset.alias;
+    menu.close();
+    refresh();
+  });
+  for (const group of groupList()) {
+    if (tab.parentElement !== group) action(tr('移至 · ', 'Move to · ') + groupName(group), () => {
+      menu.close();
+      place(tab, group);
+    });
+  }
+  action(tr('从顶栏移除', 'Remove from bar'), () => {
+    menu.close();
+    tab.remove();
+    delete tab.dataset.alias;
+    tab.style.removeProperty('--mark');
+    again.hidden = false;
+    refresh();
+  }).className = 'danger';
+}
+insert.onclick = () => {
+  openMenu(insert, tr('添加到「', 'Add to “') + groupName(current) + tr('」', '”'));
+  for (const tab of tabs) {
+    const name = noteWindows.includes(tab)
+      ? tr('窗口 · ', 'Window · ') + titleOf(tab)
+      : tr('应用 · ', 'App · ') + defaultName(tab);
+    action((tab.isConnected ? '✓ ' : '＋ ') + name, () => {
+      menu.close();
+      place(tab, current);
+      activate(tab);
+    }).disabled = tab.isConnected;
+  }
+};
+search.onclick = () => {
+  openMenu(search, tr('搜索示例窗口', 'Search sample windows'));
+  const field = document.createElement('input');
+  field.inputMode = 'search';
+  field.ariaLabel = field.placeholder = tr('应用、窗口、别名或分组', 'App, window, alias or group');
+  const results = document.createElement('div');
+  results.setAttribute('role', 'listbox');
+  options.append(field, results);
+  field.focus();
+  let selected = 0;
+  field.oninput = () => {
+    const words = field.value.toLowerCase().trim().split(/\s+/);
+    results.replaceChildren();
+    selected = 0;
+    for (const tab of tabs) {
+      const group = tab.parentNode;
+      const alias = tab.textContent !== defaultName(tab) ? tab.textContent + ' · ' : '';
+      const entry = alias + titleOf(tab) + '　' + (group ? groupName(group) : tr('未加入顶栏', 'Not pinned'));
+      const keywords = (entry + ' ' + tab.textContent).toLowerCase();
+      if (!words.every(word => keywords.includes(word))) continue;
+      const result = action(entry, () => {
+        menu.close();
+        if (group) selectGroup(group);
+        activate(tab);
+      }, results);
+      result.setAttribute('role', 'option');
+      result.setAttribute('aria-selected', String(results.childElementCount === 1));
+    }
+    if (!results.children.length) results.textContent = tr('未找到窗口', 'No matches');
+  };
+  field.onkeydown = event => {
+    if (event.isComposing || !results.children.length) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      results.children[selected].click();
+      return;
+    }
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    results.children[selected].setAttribute('aria-selected', 'false');
+    selected = (selected + (event.key === 'ArrowUp' ? -1 : 1) + results.children.length) % results.children.length;
+    results.children[selected].setAttribute('aria-selected', 'true');
+    reveal(results.children[selected]);
+  };
+  field.oninput();
+};
+const orcaTab = document.querySelector('#orca');
+let height = 34;
+let transparency = 25;
+settings.onclick = () => {
+  openMenu(settings, tr('顶栏外观', 'Bar appearance'));
+  for (const [title, value, min, max, unit] of [
+    [tr('顶栏高度', 'Bar height'), height, 28, 44, ' pt'],
+    [tr('背景透明度', 'Transparency'), transparency, 0, 100, '%']
+  ]) {
+    const label = document.createElement('label');
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.ariaLabel = title;
+    slider.min = min;
+    slider.max = max;
+    slider.value = value;
+    label.textContent = title + ' · ' + value + unit;
+    slider.oninput = () => {
+      label.textContent = title + ' · ' + slider.value + unit;
+      if (unit === '%') {
+        transparency = slider.valueAsNumber;
+        demo.style.setProperty('--surface', 'color-mix(in srgb,var(--paper) ' + (100 - transparency) + '%, transparent)');
+      } else {
+        height = slider.valueAsNumber;
+        demo.style.setProperty('--height', height + 'px');
+      }
+      again.hidden = false;
+      menu.style.top = demo.getBoundingClientRect().bottom + 6 + 'px';
+    };
+    options.append(label, slider);
+  }
+  const label = document.createElement('label');
+  const enabled = document.createElement('input');
+  enabled.type = 'checkbox';
+  enabled.checked = orcaTab.classList.contains('working');
+  enabled.onchange = () => {
+    orcaTab.classList.toggle('working', enabled.checked);
+    again.hidden = false;
+    refresh();
+  };
+  label.append(enabled, tr('Orca 示例状态灯 · 生成中', 'Orca sample status · Working'));
+  options.append(label);
+  if (!orcaTab.isConnected) action(tr('＋ 加入 Orca 示例', '＋ Add Orca sample'), () => {
+    menu.close();
+    place(orcaTab, current);
+    activate(orcaTab);
+  });
 };
 again.onclick = () => {
-  trip.append(notes);
-  tripLabel.setAttribute('aria-controls', 'deck notes');
-  tripLabel.querySelector('small').textContent = '2';
-  photo.hidden = again.hidden = true;
-  add.hidden = false;
-  document.querySelector('#deck').click();
+  hidePreview();
+  for (const tab of tabs) {
+    tab.remove();
+    delete tab.dataset.alias;
+    tab.style.removeProperty('--mark');
+  }
+  strip.replaceChildren(trip);
+  trip.append(deck, notes);
+  delete trip.dataset.custom;
+  trip.querySelector('span').textContent = tr('旅行', 'Trip');
+  trip.querySelector('.workspace').setAttribute('aria-expanded', 'true');
+  current = trip;
+  stack = [deck, notes];
+  height = 34;
+  transparency = 25;
+  demo.style.removeProperty('--height');
+  demo.style.removeProperty('--surface');
+  orcaTab.classList.remove('working');
+  dragHint.hidden = again.hidden = true;
   hint.hidden = false;
-  add.focus();
+  statusLine.textContent = '';
+  refresh();
+  add.focus({preventScroll:true});
+};
+strip.onclick = event => {
+  const label = event.target.closest('.workspace');
+  if (!label) return;
+  hidePreview();
+  label.setAttribute('aria-expanded', String(label.getAttribute('aria-expanded') !== 'true'));
+  hint.hidden = dragHint.hidden = true;
+  again.hidden = false;
+  overflow();
+};
+strip.oncontextmenu = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  event.preventDefault();
+  if (drag) return;
+  if (button.matches('.workspace')) manageGroup(button, button.parentElement);
+  else manageTab(button, button);
 };
 for (const tab of tabs) {
-  const panel = document.querySelector('[data-window="' + tab.id + '"]');
-  tab.onclick = panel.onclick = () => {
-    hidePreview();
-    tab.parentElement.querySelector('.workspace').setAttribute('aria-expanded', 'true');
-    hint.hidden = true;
-    for (const button of tabs) button.setAttribute('aria-pressed', String(button === tab));
-    for (const item of windows) item.classList.toggle('front', item === panel);
-    statusLine.textContent = panel.querySelector('.caption').textContent;
-  };
+  if (tab.hidden) {
+    tab.remove();
+    tab.hidden = false;
+  }
+  const name = document.createElement('span');
+  tab.replaceChildren(name);
+  const panel = panels.get(tab);
+  tab.onclick = () => activate(tab, true);
+  panel.onclick = () => activate(tab);
   tab.onpointerenter = event => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse' || event.buttons || drag || menu.open) return;
+    if (lastDrag && event.clientX === lastDrag.x && event.clientY === lastDrag.y) return;
     hidePreview();
     previewTimer = setTimeout(() => {
       const mini = panel.cloneNode(true);
+      mini.hidden = false;
       mini.querySelector('defs')?.remove();
       peek.replaceChildren(mini);
       peek.hidden = false;
@@ -475,22 +905,127 @@ for (const tab of tabs) {
   };
   tab.onpointerleave = tab.onpointercancel = hidePreview;
 }
-window.addEventListener('resize', hidePreview);
+
+// 使用同一套指针事件处理鼠标和触摸。松手前只画插入位置，不移动实际标签。
+function dropPoint(x, y) {
+  const item = document.elementFromPoint(x, y);
+  const group = item?.closest('.cluster');
+  if (!group) return null;
+  if (item.closest('.workspace')) return {group, before:group.querySelector('.switch')};
+  const member = item.closest('.switch');
+  if (member) {
+    const rect = member.getBoundingClientRect();
+    const before = x < rect.left + rect.width / 2 ? member : member.nextElementSibling;
+    return {group, before};
+  }
+  const before = members(group).find(tab => x < tab.getBoundingClientRect().left);
+  return {group, before:before || null};
+}
+function dragFrame() {
+  const {tab, x, y} = drag;
+  const rect = strip.getBoundingClientRect();
+  if (y >= rect.top && y <= rect.bottom && x >= rect.left - 20 && x <= rect.right + 20) {
+    const delta = x < rect.left + 15 ? -5 : x > rect.right - 15 ? 5 : 0;
+    const old = strip.scrollLeft;
+    strip.scrollLeft += delta;
+    if (strip.scrollLeft !== old) drag.frame = requestAnimationFrame(dragFrame);
+  }
+  const target = dropPoint(x, y);
+  for (const group of groupList()) group.classList.toggle('over', group === target?.group);
+  for (const item of tabs) item.classList.remove('before', 'after');
+  if (target) {
+    if (target.before) target.before.classList.add('before');
+    else target.group.querySelector('.switch:last-child')?.classList.add('after');
+  }
+  ghost.textContent = tab.textContent + (target ? ' → ' + groupName(target.group) : '');
+  ghost.style.color = target ? getComputedStyle(target.group).getPropertyValue('--group') : 'var(--muted)';
+  ghost.style.left = Math.max(6, Math.min(x - ghost.offsetWidth / 2, innerWidth - ghost.offsetWidth - 6)) + 'px';
+  ghost.style.top = Math.min(y + 30, innerHeight - ghost.offsetHeight - 8) + 'px';
+}
+function endDrag(event) {
+  if (!drag || (event.pointerId !== undefined && event.pointerId !== drag.id)) return;
+  const {tab, source, x, y, frame} = drag;
+  drag = null;
+  if (ghost.hidden) return;
+  cancelAnimationFrame(frame);
+  ghost.hidden = true;
+  lastDrag = {x, y};
+  source.classList.remove('dragging');
+  for (const group of groupList()) group.classList.remove('available', 'over');
+  for (const item of tabs) item.classList.remove('before', 'after');
+  if (event.type !== 'pointerup') return;
+  const target = dropPoint(event.clientX, event.clientY);
+  if (target && target.before !== tab) place(tab, target.group, target.before);
+}
+const canvas = document.querySelector('.canvas');
+strip.onpointerdown = canvas.onpointerdown = event => {
+  const source = event.target.closest('.switch,.caption');
+  if (!source || !event.isPrimary || event.button !== 0 || drag) return;
+  const tab = source.matches('.switch') ? source : tabs.find(item => item.id === source.parentElement.dataset.window);
+  hidePreview();
+  source.setPointerCapture(event.pointerId);
+  drag = {tab, source, id:event.pointerId, x:event.clientX, y:event.clientY};
+};
+strip.onpointermove = canvas.onpointermove = event => {
+  if (!drag || event.pointerId !== drag.id) return;
+  if (ghost.hidden) {
+    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
+    ghost.hidden = false;
+    hint.hidden = dragHint.hidden = true;
+    drag.source.classList.add('dragging');
+    for (const group of groupList()) group.classList.add('available');
+  }
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+  cancelAnimationFrame(drag.frame);
+  dragFrame();
+};
+for (const area of [strip, canvas]) area.onpointerup = area.onpointercancel = area.onlostpointercapture = endDrag;
+window.addEventListener('blur', endDrag);
+document.addEventListener('pointerdown', () => { lastDrag = null; }, true);
+// 只拦截本次拖动可能产生的合成点击，下一次按下及键盘操作不受影响。
+document.addEventListener('click', event => {
+  if (lastDrag && event.detail && (strip.contains(event.target) || canvas.contains(event.target))) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') hidePreview();
+  if (event.key === 'Escape') {
+    hidePreview();
+    endDrag(event);
+  }
 });
+rail.firstElementChild.onclick = () => strip.scrollBy({left:-160});
+strip.nextElementSibling.onclick = () => strip.scrollBy({left:160});
+strip.onwheel = event => {
+  if (event.ctrlKey || !event.deltaY || event.deltaX || strip.scrollWidth <= strip.clientWidth) return;
+  event.preventDefault();
+  strip.scrollLeft += event.deltaY;
+};
+strip.onscroll = hidePreview;
+new ResizeObserver(overflow).observe(rail);
+let pageWidth = innerWidth;
+window.addEventListener('resize', () => {
+  hidePreview();
+  if (innerWidth !== pageWidth && menu.open) menu.close();
+  pageWidth = innerWidth;
+});
+refresh();
 
 // 让应用内的隐私链接和旧校验链接直接打开相应说明。
-const dialogs = document.querySelectorAll('dialog');
+const dialogs = document.querySelectorAll('dialog:not(#panel)');
 function showSection() {
+  if (menu.open) menu.close();
   for (const dialog of dialogs) {
     if ('#' + dialog.id === location.hash) dialog.showModal();
     else if (dialog.open) dialog.close();
   }
 }
-for (const dialog of dialogs) {
+for (const dialog of [menu, ...dialogs]) {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.onclose = () => {
+    if (dialog === menu) return;
     copyHash.textContent = '复制哈希';
     if (location.hash === '#' + dialog.id) history.replaceState(null, '', location.pathname + location.search);
   };
