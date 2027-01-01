@@ -5,17 +5,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>DeskPrism</title>
         <sparkle:bundleIdentifier>com.ljbclannad.deskprism</sparkle:bundleIdentifier>
         <item>
-            <title>1.1.0</title>
-            <pubDate>Fri, 01 Jan 2027 13:06:13 +0800</pubDate>
-            <sparkle:version>1.1.0</sparkle:version>
-            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <title>1.1.1</title>
+            <pubDate>Fri, 01 Jan 2027 18:00:43 +0800</pubDate>
+            <sparkle:version>1.1.1</sparkle:version>
+            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<p>免费公测版支持窗口分组与预览，提供签名更新、首次权限说明和公开反馈入口。</p>
+            <description><![CDATA[<p>修复添加应用后窗口遮挡顶栏的问题。授予辅助功能权限后，同屏的当前窗口会在添加时自动让出顶栏空间，切换标签时保留原有布局。</p>
 ]]></description>
-            <enclosure url="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.0/DeskPrism-1.1.0.dmg" length="4335209" type="application/octet-stream" sparkle:edSignature="2Lf9fj6q+H1yqFEbjm/DUBZrGUCYZWYWwcSbtnEQPgvTuVXSHQc6hDLRDA6Yk8F+6+Mh8XCn0OHt35zGq/thCQ=="></enclosure>
+            <enclosure url="https://github.com/ljbclannad/desk-prism-releases/releases/download/v1.1.1/DeskPrism-1.1.1.dmg" length="4343017" type="application/octet-stream" sparkle:edSignature="8y56ipxGBv+NKKQMQi2EnzQjxHQF2MaqKQbOyXXov/1lMtkCP6lYzo6VZOH/FkjMF2agszchps6nN22gOJwvCg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: NIL+X8ok4WuatIyImgVBoQJLfEgnBKIDCvtbG5tms2QiAx0a+HXT/td8+ydYH76lD3oxJP0gclPIZB3ZplkiDg==
-length: 1314
+edSignature: 1TuaiLQRqaF91zZGWRHeF3CjyZSCeVz9EA9FhukCawQB5OUpqb8fdRPQYUgULmo5f03cR15lkRbx5tu/FtPZDA==
+length: 1386
 -->
